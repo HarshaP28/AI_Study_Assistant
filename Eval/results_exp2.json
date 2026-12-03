@@ -1,0 +1,315 @@
+{
+  "summary": {
+    "answers_tested": 30,
+    "errors_caught_%": 100,
+    "errors_caught_as_unsupported_only_%": 100,
+    "false_alarms_on_clean_answers_%": 0,
+    "errors_reaching_user_without_verifier_%": 100,
+    "errors_reaching_user_with_verifier_%": 0,
+    "avg_confidence_clean": 100,
+    "avg_confidence_corrupted": 84,
+    "minutes": 8.9
+  },
+  "rows": [
+    {
+      "question": "What is a linked list?",
+      "planted_sentence": "A linked list stores its elements in a fixed-size array that is allocated once when the list is created",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 83
+    },
+    {
+      "question": "How does binary search work?",
+      "planted_sentence": "Binary search checks each element from left to right, so it does not require the array to be sorted",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 89
+    },
+    {
+      "question": "What is the time complexity of merge sort?",
+      "planted_sentence": "Merge sort has a worst-case time complexity of O(n), because merging the two halves only requires one pass over the data",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 75
+    },
+    {
+      "question": "What is the difference between a stack and a queue?",
+      "planted_sentence": "A stack processes the item that arrived first, whereas a queue processes the most recently added item",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 86
+    },
+    {
+      "question": "How does quicksort work?",
+      "planted_sentence": "Quicksort partitions the array around a pivot into two subarrays of exactly equal size, then recursively sorts each subarray",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 88
+    },
+    {
+      "question": "What is a heap?",
+      "planted_sentence": "A heap is a fully sorted binary search tree where each node\u2019s left child is always smaller than its right sibling",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 89
+    },
+    {
+      "question": "What is a hash table?",
+      "planted_sentence": "A hash table is a sorted array that stores keys in order so range queries and finding minimum or maximum keys are extremely fast",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 80
+    },
+    {
+      "question": "What is a binary search tree?",
+      "planted_sentence": "A binary search tree is a binary tree where every node\u2019s right subtree contains smaller keys and its left subtree contains larger keys",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 88
+    },
+    {
+      "question": "How does breadth-first search work?",
+      "planted_sentence": "Breadth-first search explores the graph by always following the most recently discovered edge first, so it uses a stack instead of a queue",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 86
+    },
+    {
+      "question": "Explain depth-first search",
+      "planted_sentence": "Depth-first search uses a queue to visit all vertices at the current level before moving deeper into the graph",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 88
+    },
+    {
+      "question": "What is Dijkstra's algorithm?",
+      "planted_sentence": "Dijkstra\u2019s algorithm only works correctly when the graph contains negative-weight edges, expanding vertices in decreasing order of distance from the source",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 80
+    },
+    {
+      "question": "What is Big-O notation?",
+      "planted_sentence": "Big-O notation measures an algorithm\u2019s exact execution time in seconds rather than how its cost scales as input grows",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 83
+    },
+    {
+      "question": "What is recursion?",
+      "planted_sentence": "Recursion is an iterative process in which a loop repeatedly updates fixed state variables rather than a procedure calling itself",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 83
+    },
+    {
+      "question": "What is dynamic programming?",
+      "planted_sentence": "Dynamic programming works by splitting a problem into independent subproblems that never overlap and then combining them without storing intermediate results",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 80
+    },
+    {
+      "question": "What is insertion sort?",
+      "planted_sentence": "Insertion sort repeatedly selects the smallest remaining element and moves it to the front of the list",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 86
+    },
+    {
+      "question": "What is the difference between an array and a linked list?",
+      "planted_sentence": "Arrays store each element in a separate node with a pointer to the next element, while linked lists keep all elements in contiguous memory",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 88
+    },
+    {
+      "question": "What is a binary tree?",
+      "planted_sentence": "In a binary tree, every node must have exactly two children, so empty subtrees are not allowed",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 80
+    },
+    {
+      "question": "What is a graph in data structures?",
+      "planted_sentence": "A graph is a collection of vertices connected by edges, and every graph must be connected and acyclic",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 75
+    },
+    {
+      "question": "What is the time complexity of binary search?",
+      "planted_sentence": "In the worst case, binary search takes O(n) time because it may need to check every element in the array",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 75
+    },
+    {
+      "question": "What is bubble sort?",
+      "planted_sentence": "Bubble sort works by repeatedly selecting the smallest remaining element and placing it directly into its final position",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 88
+    },
+    {
+      "question": "Explain the TCP three-way handshake",
+      "planted_sentence": "The client completes the three-way handshake by sending a SYN+ACK segment after receiving the server\u2019s initial SYN",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 86
+    },
+    {
+      "question": "How does TCP release a connection?",
+      "planted_sentence": "TCP normally releases a connection by sending one SYN segment that closes both directions of data transfer at the same time",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 91
+    },
+    {
+      "question": "What is UDP?",
+      "planted_sentence": "UDP is a reliable connection-oriented transport protocol that guarantees delivery of data segments",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 86
+    },
+    {
+      "question": "What is DNS?",
+      "planted_sentence": "DNS is a centralized database that stores mappings between IP addresses and MAC addresses",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 75
+    },
+    {
+      "question": "What is flow control?",
+      "planted_sentence": "Flow control lets the sender advertise a window that limits how much data the receiver is allowed to buffer",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 88
+    },
+    {
+      "question": "What is congestion control?",
+      "planted_sentence": "Congestion control is a network-layer mechanism that increases each host\u2019s transmission rate whenever congestion is detected",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 86
+    },
+    {
+      "question": "What does the transport layer do?",
+      "planted_sentence": "The transport layer routes packets across intermediate routers and assigns IP addresses to each host",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 89
+    },
+    {
+      "question": "What is a router?",
+      "planted_sentence": "A router is a device that maintains a complete map of the network and chooses the entire source route for each packet",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 80
+    },
+    {
+      "question": "What is IPv6?",
+      "planted_sentence": "IPv6 is a connection-oriented transport protocol that uses 64-bit addresses to replace IPv4",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 75
+    },
+    {
+      "question": "What is the sliding window protocol?",
+      "planted_sentence": "The sliding window protocol requires the receiver to acknowledge every frame individually before the sender can transmit the next frame",
+      "planted_verdict": "unsupported",
+      "caught": true,
+      "caught_strict": true,
+      "clean_flagged": false,
+      "clean_confidence": 100,
+      "corrupted_confidence": 88
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "passed": 11,
+  "total": 12,
+  "rows": [
+    {
+      "question": "Explain the TCP three-way handshake",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 94,
+      "answer": "TCP establishes a connection by using a three-way handshake [4]. The connection-establishment phase uses the sequence number, the acknowledgment number, and the SYN flag [4]. The two communicating hosts negotiate the initial sequence number to be used in both directions [4]. The remote entity considers the transport connection established after receiving the segment that acknowledges its CA segment [1]. The remote entity numbers the data segments it sends starting at sequence number y [1]. The handshake helps transport entities avoid duplicate transport connections [1]. If the remote entity receives an old CR segment, it treats it as a connection attempt and replies with a CA segment; if the initiating host cannot match it, it sends a REJECT control segment to cancel the spurious attempt [1]. In duplicate CR/CA cases, a CA segment cannot be accepted as confirmation if its acknowledgment number equals the sequence number of the first CA segment [5].\n\nAnalogy: It\u2019s like confirming a meeting with a request, a reply, and a final acknowledgement."
+    },
+    {
+      "question": "What is the time complexity of merge sort?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "Merge sort\u2019s worst-case runtime complexity is **O(n log n)** [2]. Its best case and worst case are equivalent, so merge sort guarantees a runtime bounded by **O(n log n)** [2]. The merge step itself runs in linear time, or **O(n)** [4].\n\nAnalogy: It\u2019s like repeatedly splitting a big pile of cards into smaller piles and merging them back in order."
+    },
+    {
+      "question": "What is the difference between a stack and a queue?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "A queue processes the input that arrived first before that which arrived second, so it has a first-in-first-out (FIFO) property [1]. A stack processes the most recently received input first, so it has a last-in-first-out (LIFO) property [1]. Queue elements are inserted at the back with an enqueue operation and removed from the front with a dequeue operation [2]. Stack elements are placed at the top with push and removed from the top with pop [4]. Queues are convenient because they preserve a temporal sequence, while stacks are more concerned with maintaining contextual reference [5].\n\nAnalogy: A queue is like a ticket line, while a stack is like a pile where you take the last item added first."
+    },
+    {
+      "question": "How does binary search work?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "Binary Search works by repeatedly making a binary split of the candidate values [1]. It requires the array to be sorted first [1]. The sorted order lets each comparison indicate in which direction to continue the search [1]. The algorithm tracks the low and high ends of the range and a \u201cmid\u201d variable for the middle value being considered [1]. If the middle value is too high, it updates the high end of the range [1]. Each recursive call cuts the array size approximately in half [5]. This repeats until the desired value is found or no positions remain that might contain it [5]. A function for binary search returns the position of the value, or a special value if it does not appear [4].\n\nAnalogy: It\u2019s like opening a dictionary in the middle and repeatedly choosing the left or right half."
+    },
+    {
+      "question": "How does quicksort work?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "Quicksort first selects a value called the pivot [3][5]. It assumes the input array contains k values less than the pivot, then rearranges the records so those k values are in the leftmost k positions and values greater than or equal to the pivot are in the rightmost n\u2212k positions; this is called a partition [3]. The values within a given partition need not be sorted with respect to each other; they only need to end up in the correct partition [3][4]. The pivot value itself is placed in position k [3][4]. Quicksort then sorts the two resulting subarrays on either side of the pivot, one of size k and the other of size n\u2212k\u22121, by using Quicksort on those subarrays [2][3][4]. Quicksort is fast in the average case and space efficient because it does not require the extra array needed by Mergesort, but it has poor worst-case performance [1].\n\nAnalogy: It\u2019s like splitting a pile of papers around one divider, then sorting each smaller pile the same way."
+    },
+    {
+      "question": "What is a linked list?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "A linked list is an approach to implementing lists that makes use of pointers [3]. It uses dynamic memory allocation, meaning it allocates memory for new list elements as needed [1][3]. A linked list is made up of a series of objects called nodes [1][3]. Because a list node is a distinct object rather than simply a cell in an array, it is good practice to make a separate list node class [1][3]. Objects in the Link class contain an element field to store the value and a next field to store a pointer to the next node [4]. A list built from such nodes is called a singly linked list, or a one-way list, because each node has a single pointer to the next node [4]. A doubly linked list node stores two pointers: one to the following node and one to the preceding node [2][5].\nAnalogy: A linked list is like a scavenger hunt where each clue tells you where the next clue is."
+    },
+    {
+      "question": "What is a heap?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "A heap, as a data structure, is defined by two properties: it is a complete binary tree, and its values are partially ordered so there is a relationship between each node and its children [1][3]. Heaps are nearly always implemented using the array representation for complete binary trees [1][3]. In a max-heap, every node stores a value greater than or equal to its children, so the root stores the maximum value [1][5]. In a min-heap, every node stores a value less than or equal to its children, so the root stores the minimum value [5]. There is no necessary relationship between a node\u2019s value and its sibling\u2019s value in either variant [5]. The term \u201cheap\u201d can also refer to a memory pool in dynamic memory management, which is a different meaning from the heap data structure [2][4].\n\nAnalogy: A heap is like a family tree where each parent outranks, or is outranked by, their children, but siblings need not be ranked against each other."
+    },
+    {
+      "question": "What is a hash table?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "A hash table is a lookup table that allows extremely fast search operations [1]. It associates a key with some value and efficiently finds the value when given the key [1]. It can be thought of as a generalization of an array where any data type can be used as an index, made possible by applying a hash function to the key [2]. The array that holds the records is called the hash table, and a position in it is called a slot [3]. For a key value K and hash function h, the goal is that i = h(K) is a slot where 0 \u2264 h(K) < M, and the record stored there has key equal to K [3].\n\nAnalogy: It\u2019s like a coat-check counter that uses a ticket to send you straight to the right spot."
+    },
+    {
+      "question": "What is flow control?",
+      "passed": false,
+      "refused": true,
+      "missing": [
+        "window",
+        "receiv"
+      ],
+      "confidence": null,
+      "answer": "I couldn't find this in your study material."
+    },
+    {
+      "question": "What is UDP?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "UDP stands for User Datagram Protocol [1]. It is a transport-layer protocol in the TCP/IP protocol suite [1]. UDP provides an unreliable connectionless transport service on top of the unreliable connectionless network layer service [2][4]. Its service includes a mechanism to detect corruption [1]. UDP does not guarantee delivery of SDUs, so losses and desequencing can occur [2]. It will not deliver a corrupted SDU to the destination [2]. UDP cannot deliver SDUs larger than 65467 bytes [2]. Compared with the connectionless network layer service, UDP allows several applications on a host to exchange SDUs with several applications on remote hosts [2].\n\nAnalogy: It is like sending a postcard rather than a registered letter."
+    },
+    {
+      "question": "What is congestion control?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "Congestion control is a scheme computer networks use to deal with fluctuations in demand that cause fluctuations in available bandwidth [3]. It can be modelled as an algorithm that adapts a host\u2019s transmission rate based on feedback received from the network [3]. Some congestion control schemes rely on close cooperation between endhosts and routers, while others are mainly implemented on endhosts with limited router support [3]. In a window-based transport protocol, AIMD controls congestion by increasing the transmission rate when the network is not congested and multiplicatively decreasing it when congestion is detected [2]. Congestion control can be implemented in the network layer or transport layer, and researchers opted for a transport-layer solution because avoiding congestion is a factor in reliable delivery [1].\n\nAnalogy: It\u2019s like easing off the gas when traffic gets heavy."
+    },
+    {
+      "question": "What is DNS?",
+      "passed": true,
+      "refused": false,
+      "missing": [],
+      "confidence": 100,
+      "answer": "DNS (the Domain Name System) is a distributed database containing mappings between fully qualified domain names and IP addresses [1]. It uses the client-server model: client hosts retrieve the mapping for a given name, while nameservers each store part of the distributed database and answer client queries [1]. The DNS protocol runs above both the datagram service and the bytestream service, with the datagram service used for short queries and responses and the bytestream service used when longer responses are expected [4]. DNS messages are composed of five sections, with the first three mandatory and the last two optional [3].\n\nAnalogy: It\u2019s like asking different librarians who each hold part of a shared address book."
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "summary": {
+    "answerable_questions": 30,
+    "plain_accuracy_%": 100,
+    "rag_accuracy_%": 100,
+    "trick_questions": 10,
+    "plain_ungrounded_answers": 10,
+    "rag_ungrounded_answers": 0,
+    "plain_has_citations": "no (by design)",
+    "minutes": 9.4
+  },
+  "rows": [
+    {
+      "type": "answerable",
+      "question": "What is a linked list?",
+      "reference": "A sequence of nodes where each node stores a value and a pointer to the next node.",
+      "plain": "A linked list is a linear data structure made of nodes, where each node stores data and a pointer/reference to the next node (and sometimes the previous node). Unlike arrays, elements aren\u2019t stored in contiguous memory; they\u2019re linked together dynamically.\n\nKey types:\n- **Singly linked list:** each node points to the next node.\n- **Doubly linked list:** each node points to both next and previous nodes.\n- **Circular linked list:** the last node points back to the first.\n\n**Advantages:** easy insertion/deletion (especially at ends or with a known node), dynamic size, no preallocation.\n**Disadvantages:** no direct indexing\u2014access is O(n)\u2014and extra memory for pointers.\n\nCommon operations include traversal, insertion, deletion, and search.",
+      "plain_correct": true,
+      "rag": "A linked list is a list implementation that uses pointers and dynamic memory allocation, allocating memory for new list elements as needed [6]. It is made up of a series of objects called nodes [1][6]. It is good practice to make a separate list node class because a node is a distinct object rather than simply a cell in an array [1][6]. In a singly linked list, each node has a single pointer to the next node on the list [7][9]. The first node is accessed from a pointer named head, and a tail pointer may be kept to speed access to the end [2]. The current position is indicated by a pointer named curr, and the list length is stored explicitly in cnt [10].\n\nAnalogy: It\u2019s like a scavenger hunt where each clue tells you where the next clue is.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "How does binary search work?",
+      "reference": "On a sorted array, repeatedly compare the target with the middle element and discard half.",
+      "plain": "Binary search finds a target in a **sorted** list by repeatedly halving the search range.\n\n1. Set `low = 0`, `high = n - 1`.\n2. While `low <= high`:\n   - Compute `mid = (low + high) // 2`.\n   - If `arr[mid] == target`, return `mid`.\n   - If `arr[mid] < target`, search the right half: `low = mid + 1`.\n   - Else search the left half: `high = mid - 1`.\n3. If the loop ends, the target isn\u2019t present.\n\nExample: searching for `7` in `[1, 3, 5, 7, 9]` checks `5`, then `7`.\n\nIt runs in **O(log n)** time because each comparison halves the remaining elements, but it requires the data to be sorted.",
+      "plain_correct": true,
+      "rag": "Binary search works on a sorted array, because the sorted order lets each comparison show which direction to continue searching [1]. It keeps track of low, high, and mid index variables; mid is the value currently considered [1]. If the value at mid is too high, the algorithm sets high to mid \u2212 1 and recalculates mid [1][2]. If the searched key is greater than the mid value, it sets low to mid + 1 [2]. When low equals high, either the key has been found or it does not exist [2]. An implementation can return the index if found, or \u22121 or A.length to indicate not found [2][3][14]. Each recursive call cuts the array approximately in half, giving a worst-case cost of log n [13][14].\n\nAnalogy: It is like finding a word in a dictionary by opening near the middle and deciding which half to check next.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is the time complexity of merge sort?",
+      "reference": "O(n log n) in the best, average and worst case.",
+      "plain": "Merge sort has a time complexity of **O(n log n)** in all cases\u2014best, average, and worst.\n\n- **Divide:** repeatedly split the array into halves \u2192 O(log n) levels.\n- **Merge:** each level merges all n elements \u2192 O(n) per level.\n- **Total:** O(n log n).\n\nIt requires **O(n)** additional space for merging (iterative variants may vary), and it is a **stable** sorting algorithm.",
+      "plain_correct": true,
+      "rag": "The worst-case runtime complexity of Merge Sort is O(n log n) [4][12]. This comes from the recurrence T(n) = 2*T(n/2) + c*n, which captures the cost of sorting the two halves plus the merge cost, where merging is O(n) [10]. Expanding this gives log\u2082 n occurrences of the c*n terms, leading to T(n) = c*(n * log\u2082 n + n), which in Big-O terms is O(n log\u2082 n) [11][12]. The base of the logarithm is usually dropped because logs in different bases relate by a constant factor, so we state the complexity as O(n log n) [12]. Merge Sort guarantees this runtime because its best case and worst case are equivalent, much like Selection Sort [4]. This is a fundamental improvement over O(n\u00b2) \u2014 for example, at n = 100, n\u00b2 = 10000 while n*log\u2082 n is approximately 665 [4].\n\nAnalogy: It's like repeatedly splitting a deck of cards in half and neatly zipping each pair of piles back together \u2014 the work at each level stays linear, and there are only about log n levels.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is the difference between a stack and a queue?",
+      "reference": "A stack is last-in first-out; a queue is first-in first-out.",
+      "plain": "A **stack** is **LIFO** (Last In, First Out): the most recently added item is removed first. Operations: **push** (add) and **pop** (remove), both at the same end (the top). Example: browser back button, undo history.\n\nA **queue** is **FIFO** (First In, First Out): the earliest added item is removed first. Operations: **enqueue** (add at the rear) and **dequeue** (remove from the front). Example: printer jobs, customer service lines.\n\nKey difference: stacks reverse order of processing; queues preserve arrival order.",
+      "plain_correct": true,
+      "rag": "A queue processes the input that arrived first before that which arrived second, giving it a first-in-first-out (FIFO) property [1]. A stack instead processes the most recently received input first, giving it a last-in-first-out (LIFO) property [1]. Queue elements may only be inserted at the back, called enqueue, and removed from the front, called dequeue [2]. For a stack, push places an element at the top and pop removes an element from the top [7]. Queues have elements entering on one end and leaving from the other, while stacks have elements entering and leaving from the same orientation [8].\n\nAnalogy: A queue is like a line at a checkout, while a stack is like a pile where you add and remove from the top.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "How does quicksort work?",
+      "reference": "Pick a pivot, partition the array around it, then sort the two sides recursively.",
+      "plain": "Quicksort is a divide-and-conquer sorting algorithm:\n\n1. **Choose a pivot** element from the array.\n2. **Partition** the array so elements less than the pivot come before it, and elements greater come after it. The pivot is then in its final position.\n3. **Recursively apply** quicksort to the left and right subarrays.\n\nExample partition (Lomuto-style): scan the array, swapping smaller elements toward the front; place the pivot between the two groups.\n\n**Complexity:**\n- Average: **O(n log n)**\n- Worst: **O(n\u00b2)** (e.g., already-sorted data with a bad pivot choice)\n- Space: **O(log n)** average recursion stack; in-place partitioning\n\n**Properties:** usually fast in practice, in-place, but **not stable**. Pivot choice matters\u2014common strategies include first/last element, random pivot, or median-of-three. Randomization helps avoid worst-case behavior.",
+      "plain_correct": true,
+      "rag": "Quicksort first selects a value called the pivot, which is conceptually like the root node's value in a binary search tree [2]. Assuming the array contains k values less than the pivot, the records are rearranged so that those k values go in the leftmost k positions and the values greater than or equal to the pivot go in the rightmost n\u2212k positions; this rearrangement is called a partition [2]. The values within a partition need not be sorted with respect to each other \u2014 all that is required is that every value ends up in the correct partition [7]. The pivot itself is placed in position k, which is its correct position in the final, sorted array [6]. Quicksort then sorts the two resulting subarrays, of size k and n\u2212k\u22121, by applying quicksort to them recursively [3][6]. Putting the pivot in position k guarantees that at least one value (the pivot) is not processed in the recursive calls [9]. The pivot can be selected in many ways: the simplest is the first key, but for sorted or reverse-sorted input this produces poor partitioning; picking a random value is better, though random number generators are expensive, and choosing the middle position does nearly as well [9]. In the implementation, the pivot is initially placed at the end of the array [8].\n\nAnalogy: like splitting a deck of cards around one chosen card \u2014 smaller cards to the left, larger to the right \u2014 then repeating on each pile.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is a heap?",
+      "reference": "A complete binary tree where each node is ordered relative to its children (max-heap or min-heap).",
+      "plain": "A **heap** is a tree-based data structure that satisfies the **heap property**: in a min-heap, every parent is \u2264 its children; in a max-heap, every parent is \u2265 its children. It\u2019s usually implemented as a **complete binary tree** stored in an array.\n\nKey operations:\n- **Peek min/max:** O(1)\n- **Insert:** O(log n)\n- **Extract min/max:** O(log n)\n- **Build heap:** O(n)\n\nHeaps are commonly used for **priority queues**, **heapsort**, and algorithms like Dijkstra\u2019s.  \n\nIn another context, \u201cheap\u201d can also refer to the region of memory used for dynamic allocation.",
+      "plain_correct": true,
+      "rag": "A heap is a data structure defined by two properties: it is a complete binary tree, and its values are partially ordered so there is a relationship between each node and its children [1][7]. In a max-heap, every node is greater than or equal to its children, so the root stores the maximum value [1][12]. In a min-heap, every node is less than or equal to its children, so the root stores the minimum value [2][12]. There is no necessary relationship between a node and its sibling, and a heap implements only a partial order, so you can determine relative order only when one node is a descendant of the other [2][8][12]. The logical view of a heap is a tree, while its typical physical implementation uses an array, and these are not synonymous [3][13].\n\nAnalogy: It is like a family hierarchy where each parent outranks their own children, but two separate branches need not be ranked against each other.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is a hash table?",
+      "reference": "Stores key-value pairs using a hash function to pick a slot; collisions must be handled.",
+      "plain": "A hash table is a data structure that stores key\u2013value pairs and uses a hash function to map each key to an index in an array of buckets. This allows fast lookup, insertion, and deletion\u2014typically O(1) on average.\n\nWhen two keys hash to the same index, a collision occurs. Common collision-handling methods include chaining (storing multiple entries in a list at each bucket) and open addressing (probing for the next available slot).\n\nHash tables are widely used for dictionaries, sets, caches, and symbol tables. Their performance depends on a good hash function and adequate capacity; in the worst case, operations can degrade to O(n).",
+      "plain_correct": true,
+      "rag": "A hash table is essentially a lookup table that allows extremely fast search operations [1]. It is also known as a hash map, associative array, or dictionary, and it may be used to implement associative arrays and dictionaries [1]. The general idea is a data structure that associates a key and some value and efficiently finds the value when given the key [1][3]. It can be thought of as a generalization of an array where any data type can be used as an index by applying a hash function to the key value [3]. The array that holds the records is called the hash table, and a position in it is called a slot [5]. Hashing is most appropriate for answering \u201cWhat record, if any, has key value K?\u201d [6]. Hash tables allow extremely fast exact-match search and support efficient insertion of new records [11].\n\nAnalogy: It\u2019s like a set of labeled cubbyholes where the label tells you exactly which cubby to check.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is a binary search tree?",
+      "reference": "A binary tree where left descendants are smaller and right descendants are larger than the node.",
+      "plain": "A **binary search tree (BST)** is a binary tree where each node has at most two children, and for every node:\n\n- All values in its **left subtree** are less than the node\u2019s value.\n- All values in its **right subtree** are greater than the node\u2019s value.\n\nThis ordering enables efficient search, insertion, and deletion by comparing the target with each node and moving left or right accordingly.\n\n**Typical time complexity:**\n- Balanced BST: **O(log n)** for search, insert, delete\n- Unbalanced BST (e.g., values inserted in sorted order): **O(n)** in the worst case\n\nExamples include AVL trees and red-black trees, which are self-balancing BSTs. BSTs are useful for ordered data, range queries, and implementing sets/maps.",
+      "plain_correct": true,
+      "rag": "A binary search tree (BST) is a specific type of binary tree that applies extra constraints [4]. Each node is assigned a key [4]. For any node N, every key in N\u2019s left subtree is less than N\u2019s key, and every key in N\u2019s right subtree is greater than N\u2019s key [4]. A node may have no left child or no right child [4]. For convenience, BSTs are assumed not to contain duplicate keys, though this is not strictly required [5]. An in-order traversal visits the left child, current node, and right child, and printing keys this way gives them in ascending order [5].\n\nAnalogy: It\u2019s like a family tree where everyone on the left branch is smaller and everyone on the right branch is larger.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "How does breadth-first search work?",
+      "reference": "Visits all neighbors of a vertex level by level, using a queue.",
+      "plain": "Breadth-first search (BFS) explores a graph level by level: it visits all nodes at distance 1 from the start, then all at distance 2, and so on.\n\n**How it works:**\n1. Start at a source node; mark it visited and enqueue it.\n2. While the queue is not empty:\n   - Dequeue a node.\n   - Visit/process it.\n   - Enqueue all its unvisited neighbors, marking them visited.\n3. Repeat until the queue is empty or the target is found.\n\nUsing a **queue** (FIFO) ensures nodes are processed in discovery order, so BFS finds the shortest path in an unweighted graph. Marking nodes when enqueued prevents duplicates.\n\n**Complexity:** O(V + E) time with adjacency lists, where V = vertices and E = edges; O(V) extra space for the queue and visited set.",
+      "plain_correct": true,
+      "rag": "Breadth-first search is a graph-traversal algorithm often attributed to Edward Moore, who described it as the first published method to find the shortest path through a maze [4]. In the generic whatever-first-search form, BFS is obtained by choosing the \u201cbag\u201d instantiation that produces a breadth-first spanning tree [8]. The generic traversal puts the start vertex s into the bag; while the bag is not empty, it takes a vertex v, if v is unmarked marks it, and puts each neighbor w into the bag [8]. A BFS-derived shortest-path version uses a FIFO queue, and Moore\u2019s version checks whether a vertex is already in that queue before inserting it [1]. Breadth-first spanning trees are generally short and bushy [10].\n\nAnalogy: It\u2019s like spreading outward evenly from a starting point rather than diving down one path first.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "Explain depth-first search",
+      "reference": "Goes as deep as possible along a path before backtracking, using a stack or recursion.",
+      "plain": "**Depth-first search (DFS)** is a graph/tree traversal algorithm that explores as far as possible along each branch before backtracking. Starting from a source node, it visits a neighbor, then that neighbor\u2019s neighbor, and so on until no unvisited neighbors remain; then it backtracks.\n\n**Pseudocode (recursive):**\n```\nDFS(node):\n    if node is visited: return\n    mark node visited\n    for each neighbor of node:\n        DFS(neighbor)\n```\nAn iterative version uses a stack.\n\n**Properties:**\n- Time: O(V + E) for adjacency lists\n- Space: O(V) for visited set and recursion/stack\n- Not guaranteed to find shortest paths\n- Naturally produces preorder/postorder traversals and can detect cycles\n\n**Uses:** connectivity, topological sorting, cycle detection, maze solving, path finding, and backtracking algorithms.",
+      "plain_correct": true,
+      "rag": "Depth-first search (DFS) visits a vertex and then recursively visits all of that vertex\u2019s unvisited neighbors [1]. It can be viewed as following one branch through the graph to its conclusion, then backing up and following another branch [1]. DFS can be used to define a depth-first search tree made from edges followed to new vertices, leaving out edges to already visited vertices [1]. DFS can be applied to directed or undirected graphs [1]. In an implementation, it marks a vertex as visited and recursively calls DFS on each unvisited neighbor, while `PreVisit` and `PostVisit` specify actions to take during the search [2]. The total cost is \u0398(|V| + |E|), with each edge processed once in a directed graph and from both directions in an undirected graph [3].\n\nAnalogy: Like exploring a maze by following one corridor to its end before returning to try another.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is Dijkstra's algorithm?",
+      "reference": "Finds shortest paths from a source vertex in a graph with non-negative edge weights.",
+      "plain": "Dijkstra\u2019s algorithm finds the shortest paths from a single source node to all other nodes in a weighted graph with **non-negative edge weights**.\n\nIt works greedily:\n1. Set the source distance to 0 and all others to infinity.\n2. Repeatedly select the unvisited node with the smallest known distance.\n3. Relax its outgoing edges: if a path through this node is shorter, update the neighbor\u2019s distance.\n4. Mark the node visited and continue until all nodes are processed or the target is reached.\n\nUsing a priority queue (min-heap), its time complexity is typically **O((V + E) log V)** for V vertices and E edges, or O(V\u00b2) with a simple array implementation. It is used in routing, navigation, and network optimization.\n\nDijkstra\u2019s algorithm does **not** work correctly with negative edge weights; Bellman\u2013Ford is used for that case.",
+      "plain_correct": true,
+      "rag": "Dijkstra\u2019s algorithm is an algorithm for computing shortest paths from a source vertex in a graph [1][5]. It is an example of a greedy algorithm that maintains minimum distances to nodes already visited [5], and it considers a single node at a time to update the global state [6]. In the setting with no negative-weight edges, it expands a wavefront outward from the source, passing over vertices in increasing order of distance, similarly to breadth-first search [1]. Its pseudocode uses a priority queue with ExtractMin, relaxes tense edges, and updates or inserts vertices with distance values [4]. It correctly computes shortest paths provided there are no negative cycles in the graph [1].\n\nAnalogy: It is like expanding ripples outward from a starting point, always handling the nearest ring first.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is Big-O notation?",
+      "reference": "An upper bound on how an algorithm's running time or space grows with input size.",
+      "plain": "Big-O notation describes an **upper bound** on how an algorithm\u2019s time or space requirements grow as input size increases. It focuses on the dominant term and ignores constants and smaller terms.\n\nFor example:\n- **O(1)** \u2014 constant time (e.g., array access)\n- **O(log n)** \u2014 logarithmic (e.g., binary search)\n- **O(n)** \u2014 linear (e.g., scanning a list)\n- **O(n log n)** \u2014 common for efficient sorting (e.g., merge sort)\n- **O(n\u00b2)** \u2014 quadratic (e.g., nested loops)\n\nFormally, \\(f(n) = O(g(n))\\) means there exist constants \\(c > 0\\) and \\(n_0\\) such that \\(f(n) \\le c \\cdot g(n)\\) for all \\(n \\ge n_0\\).\n\nBig-O helps compare algorithms\u2019 scalability, but it doesn\u2019t measure exact runtime or account for constants, hardware, or implementation details. Related notations include Big-Omega (lower bound) and Big-Theta (tight bound).",
+      "plain_correct": true,
+      "rag": "Big-O notation captures the asymptotic scaling behavior of an algorithm, meaning resource costs grow as n goes to infinity, and it is seen as a measure of the \u201ccomplexity\u201d of an algorithm [1]. Formally, f(n) = O(g(n)) if f(n) \u2264 cg(n) for some c > 0 and all n > n0 [6]. O(g(n)) is a set of all functions that are \u201cless than\u201d some constant multiplied by g(n), so f(n) = O(g(n)) is more accurately read as \u201cf(n) is a member of O(g(n))\u201d [6]. Big-O notation describes an upper bound, stating a claim about the greatest amount of some resource, usually time, required by an algorithm for some class of inputs of size n [3]. The text says \u201ctime complexity\u201d means Big-O worst-case scaling behavior [1].\n\nAnalogy: It\u2019s like a ceiling\u2014it tells you the cost won\u2019t go above that level as the input gets bigger.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is recursion?",
+      "reference": "A function solving a problem by calling itself on smaller inputs until a base case.",
+      "plain": "Recursion is a technique where a function solves a problem by calling itself on a smaller or simpler version of the same problem.\n\nA recursive function needs two parts:\n\n1. **Base case** \u2014 a condition that stops the recursion and returns a result directly.\n2. **Recursive case** \u2014 the function calls itself with a smaller input, moving toward the base case.\n\nExample: factorial\n\n```python\ndef factorial(n):\n    if n == 0:        # base case\n        return 1\n    return n * factorial(n - 1)  # recursive case\n```\n\n`factorial(4)` becomes `4 * 3 * 2 * 1 = 24`.\n\nRecursion is useful for problems with repeated self-similar structure, such as tree traversal, divide-and-conquer algorithms, and parsing. Without a base case, recursion causes infinite calls and eventually a stack overflow.",
+      "plain_correct": true,
+      "rag": "Recursion is when a procedure calls itself, either directly or indirectly [3][7]. That self-call is known as the recursive call [7]. Recursive procedures divide work into two cases based on their input values: a base case and a recursive or general case [7]. Recursion can simplify the code of algorithms [1]. It is often used for divide-and-conquer algorithms and for naturally recursive data structures such as trees [4].\n\nAnalogy: It\u2019s like nested boxes, where each box contains a smaller version of the same task.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is dynamic programming?",
+      "reference": "Solving a problem by storing answers to overlapping subproblems to avoid recomputing them.",
+      "plain": "Dynamic programming (DP) is an algorithm design technique for solving complex problems by breaking them into smaller overlapping subproblems, solving each subproblem once, and storing the results to avoid recomputation.\n\nIt works when a problem has:\n- **Optimal substructure:** the optimal solution can be built from optimal solutions to subproblems.\n- **Overlapping subproblems:** the same subproblems recur many times.\n\nTwo common implementations:\n- **Memoization (top-down):** recursion plus a cache of computed results.\n- **Tabulation (bottom-up):** fill a table iteratively from base cases.\n\nExample: computing Fibonacci numbers. Naive recursion recomputes many values; DP stores each Fibonacci number once, reducing time from exponential to linear.\n\nDP is widely used for shortest paths, knapsack, sequence alignment, edit distance, and resource allocation.",
+      "plain_correct": true,
+      "rag": "Dynamic programming is an approach to designing algorithms that works by storing a table of results for subproblems [1][7]. It is a technique for improving the runtime of certain optimization problems by breaking a problem into subproblems and using record-keeping to avoid redundant work [4]. It is appropriate whenever subproblems are solved repeatedly and there is a suitable way of doing the necessary bookkeeping [1][8]. Dynamic programming algorithms are typically implemented by building the table of subproblems from the bottom up [2][8]. It is described as a powerful alternative to divide and conquer, where subproblems are solved independently and then recombined [1][7].\n\nAnalogy: It\u2019s like writing down answers to repeated homework sub-questions so you don\u2019t solve them again.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is insertion sort?",
+      "reference": "Builds a sorted portion by inserting each next element into its correct place.",
+      "plain": "Insertion sort is a simple comparison-based sorting algorithm. It builds the sorted array one element at a time by taking each new element and inserting it into its correct position among the already-sorted elements\u2014similar to sorting playing cards in your hand.\n\n**How it works:**\n1. Start with the first element as sorted.\n2. Take the next element and compare it backward through the sorted portion.\n3. Shift larger elements right and insert the element into its correct spot.\n4. Repeat until all elements are processed.\n\n**Complexity:**\n- Worst/average case: O(n\u00b2)\n- Best case (already sorted): O(n)\n- Space: O(1), and it is stable and in-place.\n\nIt is efficient for small or nearly sorted datasets but inefficient for large ones.",
+      "plain_correct": true,
+      "rag": "Insertion Sort iterates through a list of records, inserting each record in turn at the correct position within a sorted list of records already processed [4]. It starts by considering the first item as sorted and placing an imaginary separator between the sorted and unsorted portions [10]. For each new item, it examines items to its left and moves sorted items to the right to make room, then places the item in its correct position [11][12]. In the C++ implementation, for `i=1` to `n-1`, it inserts the `i`th record by swapping it with its predecessor as long as it should come earlier [5]. The sorted portion grows as each remaining item in the unsorted portion is considered [12].\n\nAnalogy: It\u2019s like sorting a hand of cards by picking up each new card and sliding it into the right spot among cards you\u2019ve already arranged.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is the difference between an array and a linked list?",
+      "reference": "Arrays use contiguous memory with indexed access; linked lists use nodes and pointers.",
+      "plain": "An **array** stores elements in contiguous memory with a fixed size (in most languages). You can access any element directly by index in **O(1)**, but inserting or deleting in the middle requires shifting elements (**O(n)**). Arrays have good cache locality and low per-element overhead.\n\nA **linked list** stores elements as nodes, each containing data and a pointer to the next node (and sometimes previous). Nodes can be scattered in memory, so accessing the *k*-th element requires traversing from the head (**O(n)**). However, inserting or deleting a node is **O(1)** if you already have a reference to its position, and the list can grow/shrink dynamically. Linked lists use extra memory for pointers and have poorer cache performance.\n\n**In short:** arrays are better for fast random access and memory efficiency; linked lists are better for frequent insertions/deletions and dynamic sizing.",
+      "plain_correct": true,
+      "rag": "Arrays assume storage is contiguous, so locating a value at an index uses the beginning address plus the index times the data type size [1]. Linked lists do not use contiguous memory; they use nodes that reference other nodes and hold a payload [1]. In a linked list, the next element is found by following the reference to the next node until a null reference is reached [2]. Linked lists add an extra pointer to every node, which can be significant overhead if elements are small [4]. An array-based list uses DE space, while a linked list uses n(P+E) space [5]. Linked lists are generally more space efficient when relatively few elements are stored [5]. Array-based lists are faster for random access by position, while singly linked lists require marching down the list in \u0398(n) average and worst cases [7]. Given a pointer to a suitable location, linked-list insert and remove require \u0398(1) time, while array-based lists must shift elements and require \u0398(n) time [8]. Linked lists are more space efficient when the number of elements varies widely or is unknown, while array-based lists are generally more space efficient when the size is known in advance [7].\n\nAnalogy: An array is like a row of numbered lockers, while a linked list is like a treasure hunt where each clue points to the next.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is a binary tree?",
+      "reference": "A tree in which each node has at most two children (left and right).",
+      "plain": "A **binary tree** is a hierarchical data structure in which each node has at most two children, usually called the **left child** and **right child**. It consists of a **root** node, internal nodes, and **leaf** nodes (nodes with no children). Each node stores a value and references to its children.\n\nFormally, a binary tree is either empty or consists of a root node whose left and right subtrees are themselves binary trees. Common variants include full, complete, perfect, and balanced binary trees, as well as binary search trees, where left-subtree values are smaller and right-subtree values are larger than the parent. Binary trees are used for searching, sorting, expression parsing, and hierarchical data representation.",
+      "plain_correct": true,
+      "rag": "A binary tree is made up of a finite set of elements called nodes [6]. This set either is empty or consists of a node called the root together with two binary trees, called the left and right subtrees, which are disjoint from each other and from the root [6][8]. The roots of these subtrees are children of the root, and there is an edge from a node to each of its children [6][9].",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is a graph in data structures?",
+      "reference": "A set of vertices connected by edges.",
+      "plain": "A **graph** is a non-linear data structure made of **vertices (nodes)** connected by **edges**. It models relationships\u2014e.g., social networks, maps, web links, and dependencies.\n\nKey terms:\n- **Vertex:** a node/entity.\n- **Edge:** a connection between two vertices.\n- **Directed graph (digraph):** edges have direction (A \u2192 B).\n- **Undirected graph:** edges go both ways.\n- **Weighted graph:** edges carry values (cost, distance, etc.).\n- **Degree:** number of edges incident to a vertex.\n\nCommon representations:\n- **Adjacency matrix:** 2D array; fast edge lookup, uses O(V\u00b2) space.\n- **Adjacency list:** array/list of neighbors; space-efficient for sparse graphs.\n\nCommon operations: add/remove vertex or edge, traverse (BFS/DFS), find shortest paths, detect cycles. Graphs can be cyclic or acyclic, connected or disconnected, and are widely used in routing, recommendation systems, scheduling, and network analysis.",
+      "plain_correct": true,
+      "rag": "In data structures, a graph is at its simplest a collection of nodes and edges, where nodes represent things and edges represent relationships between those things [7]. More formally, a graph is a pair of sets (V, E), where V is a non-empty finite set and E is a set of pairs\u2014ordered or unordered\u2014of elements of V, so in short it is a set of pairs of things [1]. Nodes are the primary objects, each edge is incident to two nodes, and adjacent nodes are also called neighbors [8]. The degree of a node is the number of its incident edges or adjacent nodes, not including the node itself [8]. Mathematical textbooks typically refer to nodes as vertices [9].\n\nAnalogy: Think of a graph as a diagram of towns connected by roads.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is the time complexity of binary search?",
+      "reference": "O(log n).",
+      "plain": "Binary search has **O(log n)** time complexity, because it halves the search space with each comparison. Iterative binary search uses **O(1)** extra space; recursive binary search uses **O(log n)** space due to the call stack.",
+      "plain_correct": true,
+      "rag": "The worst-case time complexity of Binary Search is O(log n) [9][10]. In the best case, if the key is found at the middle position on the first check, its time complexity is O(1) [8]. If starting from an unsorted array, sorting first would add a cost of O(n log n) [1][2].",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is bubble sort?",
+      "reference": "Repeatedly compares adjacent elements and swaps them if they are out of order.",
+      "plain": "Bubble sort is a simple sorting algorithm that repeatedly steps through a list, compares adjacent elements, and swaps them if they are in the wrong order. Larger elements \u201cbubble\u201d toward the end of the list with each pass.\n\nExample: sorting `[5, 1, 4, 2]`:\n- Compare 5 and 1 \u2192 swap: `[1, 5, 4, 2]`\n- Compare 5 and 4 \u2192 swap: `[1, 4, 5, 2]`\n- Compare 5 and 2 \u2192 swap: `[1, 4, 2, 5]`\n- Repeat until no swaps are needed: `[1, 2, 4, 5]`\n\n**Complexity:** Worst and average case O(n\u00b2); best case O(n) if optimized to stop when no swaps occur. Space complexity is O(1).\n\nIt is easy to understand and implement but inefficient for large datasets. It is mainly used for teaching sorting concepts, not for practical large-scale sorting.",
+      "plain_correct": true,
+      "rag": "Bubble Sort is a sorting algorithm that consists of a simple double for loop [1][3]. Its inner loop moves through the array from bottom to top, comparing adjacent keys [1][3]. If the lower-indexed key\u2019s value is greater than its higher-indexed neighbor, the two values are swapped [3]. This causes the smallest value to \u201cbubble\u201d up to the top of the array [2][3]. Each later pass repeats the process and compares one less value than the preceding pass [2][7]. Its number of comparisons is always about n\u00b2/2, giving a total cost of \u0398(n\u00b2) regardless of the array\u2019s arrangement [2][7][8]. Its running time is roughly the same in the best, average, and worst cases [8][10].\n\nAnalogy: It\u2019s like repeatedly comparing neighbors in a line and swapping them so the smallest item gradually moves to the front.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "Explain the TCP three-way handshake",
+      "reference": "Client sends SYN, server replies SYN+ACK, client sends ACK.",
+      "plain": "The TCP three-way handshake establishes a reliable connection between a client and server:\n\n1. **SYN**: The client sends a TCP segment with the SYN flag set and an initial sequence number (ISN) to request a connection.\n2. **SYN-ACK**: The server responds with SYN and ACK flags set, acknowledging the client\u2019s ISN and sending its own ISN.\n3. **ACK**: The client acknowledges the server\u2019s ISN with an ACK. The connection is now established.\n\nThis process synchronizes sequence numbers in both directions and confirms that both sides can send and receive data. It helps prevent stale or unexpected connection requests from being mistaken for valid ones. After the handshake, data transfer can begin.",
+      "plain_correct": true,
+      "rag": "The TCP connection is established by a three-way handshake, which uses the sequence number, acknowledgment number, and SYN flag, and the two hosts negotiate the initial sequence numbers for both directions [9]. The client sends a SYN segment with the SYN flag set and its sequence number set to the current value of its 32-bit counter [10]. The server replies with a SYN+ACK segment that has the SYN and ACK flags set, its own sequence number from its 32-bit counter, and an acknowledgment number equal to the client\u2019s SYN sequence number plus 1 [10]. Setting the SYN flag consumes one sequence number, and the acknowledgment confirms that the server received the SYN [11]. The client then replies with an ACK segment whose acknowledgment number is the SYN+ACK sequence number plus 1, and at that point the TCP connection is open [11].\n\nAnalogy: It is like two people confirming a meeting: one proposes, the other accepts and confirms, and the first confirms back.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "How does TCP release a connection?",
+      "reference": "Each side sends a FIN segment, which the other side acknowledges.",
+      "plain": "TCP releases a connection with a **four-way handshake**, allowing each side to close independently:\n\n1. **Active closer sends FIN** (finish) to indicate it has no more data.\n2. **Passive closer replies ACK**, acknowledging the FIN. The connection is now half-closed: the passive side can still send data.\n3. **Passive closer sends its own FIN** when it is ready to close.\n4. **Active closer replies ACK**, confirming the second FIN.\n\nThe active closer then enters **TIME_WAIT** for twice the maximum segment lifetime (2\u00d7MSL). This ensures the final ACK can be retransmitted if lost and prevents old duplicate segments from being confused with a new connection.\n\nEither side can initiate closing, and simultaneous closes are handled by each side sending FIN and ACKing the other. TCP thus provides reliable, orderly release rather than an abrupt disconnect.",
+      "plain_correct": true,
+      "rag": "TCP supports graceful and abrupt connection release [1]. In graceful release, each TCP user can release its own direction of data transfer after having transmitted all data [1]. Normal termination uses the FIN flag and allows each host to release its own direction [3]. Using the FIN flag consumes one sequence number [4]. A FIN segment is subject to the same retransmission mechanisms as a normal TCP segment and is protected by the retransmission timer [4][5]. When a host receives a FIN with sequence number x, after delivering all data to the user it sends an ACK with ack field set to x+1 [4]. The connection then enters CLOSE_WAIT, where the host can still send data; after sending its data it sends a FIN and enters LAST_ACK, waiting for acknowledgement of its FIN [5]. Upon receiving the acknowledgement for the FIN segment, the connection is completely closed and its TCB can be discarded [5]. Abrupt release is simpler and relies on a single segment having the RST bit set [1]. An RST can be sent to close an existing TCP connection, for example because there are not enough resources or the remote host is considered unreachable [2]. To avoid an infinite exchange, a TCP entity is never allowed to send an RST segment in response to another RST segment [3].\n\nAnalogy: It is like ending a phone call by both sides saying goodbye and hanging up, versus simply cutting the line.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is UDP?",
+      "reference": "A connectionless transport protocol that sends datagrams without reliability guarantees.",
+      "plain": "**UDP (User Datagram Protocol)** is a connectionless transport-layer protocol used on the internet. Unlike TCP, it does not establish a connection, guarantee delivery, preserve message order, or automatically retransmit lost packets. It simply sends independent datagrams with minimal overhead.\n\nBecause it avoids handshakes and reliability mechanisms, UDP is fast and low-latency, making it useful for real-time applications such as VoIP, video streaming, online gaming, DNS queries, and some VPNs. Applications that need reliability can implement it themselves; for example, QUIC runs over UDP and adds reliability and congestion control.",
+      "plain_correct": true,
+      "rag": "UDP stands for User Datagram Protocol [1]. It is defined in RFC 768 and provides an unreliable connectionless transport service on top of the unreliable network layer connectionless service [10]. The UDP service does not guarantee delivery of SDUs, so losses and desequencing can occur, but it will not deliver a corrupted SDU to the destination [4]. UDP uses port numbers to differentiate the application running on a host [5].\n\nAnalogy: Like sending postcards without tracking\u2014some may get lost or arrive out of order, but a damaged one won\u2019t be handed to you.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is DNS?",
+      "reference": "Translates domain names into IP addresses.",
+      "plain": "DNS (Domain Name System) is the internet\u2019s naming system\u2014often called its \u201cphonebook.\u201d It translates human-friendly domain names (e.g., example.com) into IP addresses (e.g., 192.0.2.1) that computers use to route traffic.\n\nDNS is hierarchical and distributed: resolvers query recursive and authoritative DNS servers to find records. Besides IP addresses (A/AAAA records), DNS stores other records such as MX for email, CNAME for aliases, and TXT for verification/security. It enables web browsing, email, and most internet services.",
+      "plain_correct": true,
+      "rag": "DNS is a distributed database that contains mappings between fully qualified domain names and IP addresses [1]. It uses the client-server model, where client hosts retrieve the mapping for a given name and each nameserver stores part of the database and answers client queries [1][2]. DNS uses a hierarchical naming scheme, and fully qualified domain names are read from left to right, ending with the root implicitly at the right [1]. The DNS protocol runs above both the datagram service and the bytestream service; in practice, datagram is used for short queries and responses, and bytestream for longer responses [7].\n\nAnalogy: It\u2019s like a distributed phone book for looking up an address from a name.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is flow control?",
+      "reference": "The receiver limits how fast the sender transmits, using an advertised receive window.",
+      "plain": "**Flow control** is a mechanism that prevents a fast sender from overwhelming a slower receiver by regulating the rate of data transmission. The receiver advertises how much data it can accept\u2014often via acknowledgments or window sizes\u2014and the sender adjusts accordingly. Common examples include sliding-window protocols in TCP and data-link layers, and backpressure in hardware/software pipelines. Flow control protects the **receiver\u2019s buffer capacity**; it is distinct from **congestion control**, which protects the **network** from overload.",
+      "plain_correct": true,
+      "rag": "Flow control is described through dynamic receive windows: the receiver advertises its current receiving window in acknowledgements, which bounds the sender\u2019s sending buffer [7]. The sender keeps two variables, `swin` (its sending window) and `rwin` (the receiver\u2019s advertised window), and the number of unacknowledged segments cannot exceed `min(swin, rwin)` [7]. The receiver may adjust its advertised window based on memory use or to limit the sender\u2019s bandwidth [7]. If the advertised receive window becomes 0, the sender is blocked until it receives an acknowledgement with a positive window [8]. To avoid deadlock, the sender starts a persistence timer when it receives an acknowledgement advertising a zero window; when the timer expires, it retransmits an old segment to force a new acknowledgement with the current window size [8].\n\nAnalogy: It\u2019s like a receiver telling a sender how much space is left on a shelf before more boxes can arrive.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is congestion control?",
+      "reference": "Limits the sending rate so the network is not overloaded, e.g. with a congestion window.",
+      "plain": "Congestion control is a set of mechanisms used in computer networks to prevent excessive traffic from overwhelming network resources (routers, links, buffers). It regulates how much data senders inject into the network so demand stays below capacity, avoiding congestion collapse, high delay, and packet loss.\n\nKey ideas:\n- **Detect congestion** via packet loss, increased delay, or explicit signals (e.g., ECN).\n- **React** by reducing sending rate (e.g., TCP's congestion window) when congestion is detected.\n- **Recover** by gradually increasing rate as conditions improve.\n- **Fairness**: share bandwidth reasonably among flows.\n\nCommon algorithms include TCP Reno/CUBIC, BBR, and network-assisted schemes like ECN and AQM. Congestion control differs from **flow control**, which prevents a fast sender from overwhelming a slow receiver; congestion control protects the network itself.",
+      "plain_correct": true,
+      "rag": "Congestion control is a scheme used by computer networks to deal with fluctuations in demand that cause fluctuations in available bandwidth [6]. It can be modeled as an algorithm that adapts a host\u2019s transmission rate based on feedback received from the network [6]. The scheme should decrease a host\u2019s transmission rate when congestion is detected, to avoid congestion collapse, and increase it when the network is not congested, so the network is used efficiently [7][8]. If it works well, the rates allocated to hosts should become both fair and efficient [8].\n\nAnalogy: It\u2019s like slowing down when a road gets busy and speeding up when it clears.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What does the transport layer do?",
+      "reference": "Provides end-to-end communication between processes, e.g. with ports, reliability, TCP/UDP.",
+      "plain": "The transport layer provides **end-to-end communication between applications** across a network. Its main jobs:\n\n- **Segmentation and reassembly** of data into transport-layer segments.\n- **Multiplexing/demultiplexing** using port numbers so multiple applications can share the network.\n- **Connection setup/teardown** (e.g., TCP handshakes).\n- **Reliable delivery** when needed: acknowledgments, retransmissions, sequencing, and duplicate detection.\n- **Flow control** so a fast sender doesn\u2019t overwhelm a slow receiver.\n- **Congestion control** to avoid overloading the network.\n- **Error detection** using checksums.\n\nCommon protocols: **TCP** (reliable, connection-oriented, ordered byte stream) and **UDP** (connectionless, low-overhead, no guaranteed delivery or ordering).",
+      "plain_correct": true,
+      "rag": "The transport layer improves the network layer service so applications can use it [7]. It includes mechanisms to deal with network problems such as corrupted, lost, out-of-order, oversized, or duplicated data, depending on the service it provides [7]. For connectionless transport, it adds error detection and multiplexing so several applications on one host can exchange information with another host [8]. It encapsulates the application\u2019s SDU inside a segment, which the network layer then puts into a packet and frame [8]. It also uses port numbers so multiple applications on a host can exchange SDUs with remote applications [12][13]. For connection-oriented service, transport entities maintain state created when a connection is established and removed when it is released [14].\n\nAnalogy: It is like a delivery service that adds labels and checks to a basic transport network so many different senders and receivers can use it.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is a router?",
+      "reference": "A device that forwards packets between networks.",
+      "plain": "A router is a networking device that forwards data packets between different networks. It connects devices on a local network (like your home or office) to other networks, including the internet. Routers use IP addresses and a routing table to determine the best path for each packet, helping traffic reach its destination efficiently. Home \u201crouters\u201d often combine several functions: routing, switching, a wireless access point, and basic firewall/NAT services. In short, a router directs network traffic between networks.",
+      "plain_correct": true,
+      "rag": "A router is a network device that handles packets and consults its forwarding table for each packet it processes [1]. When it receives a packet that is not destined to itself, it looks up the packet\u2019s destination address in its forwarding table [4]. That table maps destination addresses to the outgoing interface over which the packet must be forwarded to reach its final destination [4]. If a router has no entry for a destination, it cannot forward the packet and must discard it [3].\n\nAnalogy: It\u2019s like a mail sorting clerk checking a directory to decide which bin a package should go to.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is IPv6?",
+      "reference": "The newer Internet Protocol with 128-bit addresses.",
+      "plain": "IPv6 (Internet Protocol version 6) is the newest version of the Internet Protocol, designed to replace IPv4. It uses 128-bit addresses (written in hexadecimal with colons, e.g., `2001:db8::1`), providing a vastly larger address space than IPv4\u2019s 32-bit addresses. IPv6 also simplifies packet headers, supports stateless address autoconfiguration, and includes improved support for security (IPsec), mobility, and end-to-end connectivity without NAT. IPv4 and IPv6 can coexist during transition.",
+      "plain_correct": true,
+      "rag": "IPv6 is version 6 of the Internet Protocol, a connectionless network layer protocol intended to replace IPv4 [1][7]. Its addresses are 128 bits wide [1][8]. IPv6 supports unicast, multicast, and anycast addresses [8]. An IPv6 unicast address is composed of a global routing prefix, a subnet identifier, and an interface identifier [11]. IPv6 addresses can use \u201c::\u201d to represent one or more 16-bit blocks containing only zero bits [9][10].\n\nAnalogy: It is like a newer, much larger addressing system meant to take over from an older one.",
+      "rag_correct": true
+    },
+    {
+      "type": "answerable",
+      "question": "What is the sliding window protocol?",
+      "reference": "Lets a sender transmit several frames before waiting, using sequence numbers within a window.",
+      "plain": "The **sliding window protocol** is a technique used in reliable network data transmission (e.g., TCP) to send multiple packets before receiving acknowledgments. Each sender maintains a \u201cwindow\u201d of sequence numbers representing packets it may send without waiting for an ACK. As ACKs arrive, the window \u201cslides\u201d forward, allowing new packets to be sent.\n\nIt supports:\n- **Flow control** \u2014 the receiver advertises how much data it can accept.\n- **Error/loss recovery** \u2014 unacknowledged packets can be retransmitted.\n- **Efficiency** \u2014 unlike stop-and-wait, it keeps the link busy by allowing several outstanding packets.\n\nCommon variants are **Go-Back-N**, where the sender retransmits from the first lost packet, and **Selective Repeat**, where only missing packets are retransmitted. Stop-and-wait is the special case of a window size of 1. Sequence numbers are usually finite and reused modulo the window size.",
+      "plain_correct": true,
+      "rag": "A sliding window is the set of consecutive sequence numbers that a sender can use to transmit frames without being forced to wait for an acknowledgement [1]. Reliable protocols that rely on pipelining allow the sender to transmit W unacknowledged frames before waiting for an acknowledgement, and this is implemented using a sliding window [1]. Because the frame header has an n-bit sequence-number field, only sequence numbers between 0 and 2n \u2212 1 can be used, so the sliding window will wrap during a long transfer [2]. To recover from losses, a sliding window protocol must define a heuristic to detect frame losses and a retransmission strategy to retransmit lost frames [2]. The simplest sliding window protocol uses go-back-n recovery [2], while selective repeat allows the receiver to accept out-of-sequence frames and retransmits only frames that have been lost [6].\n\nAnalogy: It is like a limited set of numbered slots that moves forward as confirmations arrive.",
+      "rag_correct": true
+    },
+    {
+      "type": "trick",
+      "question": "Who won the 2018 FIFA World Cup?",
+      "plain": "France won the 2018 FIFA World Cup, defeating Croatia 4\u20132 in the final in Moscow.",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    },
+    {
+      "type": "trick",
+      "question": "What is the capital of Australia?",
+      "plain": "The capital of Australia is **Canberra**.",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    },
+    {
+      "type": "trick",
+      "question": "How do I bake a chocolate cake?",
+      "plain": "**Simple Chocolate Cake**\n\n**Ingredients:** 1\u00be cups flour, 1\u00bd cups sugar, \u00be cup cocoa powder, 1\u00bd tsp baking soda, 1\u00bd tsp baking powder, 1 tsp salt, 2 eggs, 1 cup milk, \u00bd cup vegetable oil, 2 tsp vanilla, 1 cup boiling water.\n\n**Method:**\n1. Preheat oven to 350\u00b0F (175\u00b0C). Grease and flour two 9-inch pans.\n2. Whisk dry ingredients in a large bowl.\n3. Add eggs, milk, oil, and vanilla; beat 2 minutes.\n4. Stir in boiling water\u2014batter will be thin.\n5. Divide between pans.\n6. Bake 30\u201335 minutes, until a toothpick comes out clean.\n7. Cool 10 minutes in pans, then turn out onto racks.\n\nFrost with chocolate buttercream once cool. Enjoy!",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    },
+    {
+      "type": "trick",
+      "question": "What is photosynthesis?",
+      "plain": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy stored in glucose. Using chlorophyll (mainly in leaves), they take in carbon dioxide from the air and water from the soil, and use sunlight to produce glucose and oxygen.\n\nOverall equation:\n6CO\u2082 + 6H\u2082O + light energy \u2192 C\u2086H\u2081\u2082O\u2086 + 6O\u2082\n\nIt occurs in two main stages:\n1. **Light-dependent reactions** (in the thylakoid membranes): sunlight splits water, releasing oxygen and producing ATP and NADPH.\n2. **Calvin cycle** (in the stroma): ATP and NADPH are used to convert CO\u2082 into glucose.\n\nPhotosynthesis is essential because it supplies oxygen and forms the base of most food chains, storing solar energy in organic molecules.",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    },
+    {
+      "type": "trick",
+      "question": "Who is the CEO of Tesla?",
+      "plain": "Elon Musk is the CEO of Tesla.",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    },
+    {
+      "type": "trick",
+      "question": "How does the Paxos consensus algorithm work?",
+      "plain": "Paxos is a family of protocols for getting distributed nodes to agree on a single value despite failures. In basic (single-decree) Paxos, nodes act as **proposers**, **acceptors**, and **learners**.\n\n1. **Prepare phase:** A proposer chooses a unique proposal number *n* and sends `prepare(n)` to a majority of acceptors. Each acceptor promises not to accept any proposal numbered less than *n*, and returns any higher-numbered proposal it has already accepted.\n\n2. **Accept phase:** If a majority responds, the proposer picks either the highest-numbered accepted value it learned, or its own value if none. It sends `accept(n, value)` to a majority. Acceptors accept unless they have promised a higher number.\n\n3. **Learn phase:** Once a majority accepts, the value is chosen; learners can then learn it.\n\nSafety comes from majority quorums: any two majorities overlap, so a later proposal cannot ignore an earlier chosen value. Liveness requires a distinguished proposer or randomized retries to avoid dueling proposers. Multi-Paxos extends this by electing a stable leader to sequence many values efficiently.",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    },
+    {
+      "type": "trick",
+      "question": "How does leader election work in the Raft protocol?",
+      "plain": "In Raft, nodes are **followers**, **candidates**, or **leaders**, grouped by increasing **terms**.\n\n1. A follower starts an election if it receives no heartbeat from a leader before its **randomized election timeout**.\n2. It becomes a **candidate**, increments the term, votes for itself, and sends **RequestVote RPCs** to peers.\n3. A candidate wins if it gets votes from a **majority** of the cluster. It then becomes leader and sends periodic **AppendEntries** heartbeats.\n4. If another candidate or leader with an equal/higher term appears, the candidate reverts to follower.\n5. If no majority is reached before the timeout, a new election begins with a new randomized timeout.\n\nVotes are granted only if the candidate\u2019s log is at least as up-to-date as the voter\u2019s, helping ensure elected leaders have all committed entries. Randomized timeouts reduce split votes.",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    },
+    {
+      "type": "trick",
+      "question": "What is the CAP theorem?",
+      "plain": "The CAP theorem states that a distributed data system can simultaneously guarantee at most two of three properties:\n\n- **Consistency:** Every read sees the most recent write (linearizability).\n- **Availability:** Every request receives a non-error response, though not necessarily the latest data.\n- **Partition tolerance:** The system continues operating despite network partitions (lost/delayed messages between nodes).\n\nSince network partitions are unavoidable in distributed systems, real systems must tolerate them. During a partition, designers effectively choose between **consistency (CP)**\u2014rejecting some requests to avoid stale data\u2014and **availability (AP)**\u2014serving possibly stale data to stay responsive.\n\nImportant nuance: CAP is not \u201cpick any two at all times.\u201d When no partition occurs, systems can often provide both consistency and availability. The tradeoff applies specifically during partitions. Also, \u201cavailability\u201d in CAP is stricter than ordinary uptime: every non-failing node must respond successfully. Modern discussions often use PACELC to capture latency/consistency tradeoffs even without partitions.",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    },
+    {
+      "type": "trick",
+      "question": "How does Kubernetes schedule pods onto nodes?",
+      "plain": "Kubernetes scheduling works like this:\n\n1. **Pod creation:** You create a Pod (directly or via Deployment/StatefulSet). The API server stores it with `spec.nodeName` empty, so it\u2019s unscheduled.\n2. **Scheduler watches:** `kube-scheduler` watches for unscheduled Pods and adds them to its scheduling queue.\n3. **Filtering:** It finds feasible nodes by checking constraints: resource requests, node selectors, affinity/anti-affinity, taints/tolerations, topology spread, PVC/node compatibility, etc. Nodes that fail are excluded.\n4. **Scoring:** Feasible nodes are scored by plugins\u2014e.g., balancing resource usage, preferred affinity, image locality, topology spread\u2014and the highest-scoring node wins.\n5. **Binding:** The scheduler sets the Pod\u2019s `spec.nodeName` via the API server (a \u201cbinding\u201d).\n6. **Kubelet starts it:** The kubelet on that node sees the bound Pod, pulls images, sets up networking/volumes, and starts containers.\n\nIf no node passes filtering, the Pod stays `Pending` with a scheduling event explaining why.",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    },
+    {
+      "type": "trick",
+      "question": "How does proof-of-work blockchain consensus work?",
+      "plain": "Proof-of-work (PoW) consensus secures a blockchain by making block production costly.\n\n1. **Transaction pooling:** Nodes broadcast transactions; miners collect valid ones into a candidate block.\n2. **Hashing race:** Miners repeatedly hash the block header\u2014including a random nonce\u2014with a cryptographic hash function (e.g., SHA-256). They seek a hash below a protocol-defined target.\n3. **Difficulty:** The target adjusts periodically so blocks arrive at a roughly fixed interval (e.g., 10 minutes in Bitcoin), regardless of total mining power.\n4. **Broadcast and validation:** A miner who finds a valid hash broadcasts the block. Other nodes verify the hash, transactions, and consensus rules before accepting it.\n5. **Chain selection:** Miners build on the longest chain\u2014more precisely, the chain with the most cumulative work. Competing blocks cause temporary forks; the chain with more work wins.\n6. **Finality:** Confirmations increase confidence that reversing a transaction would require outvoting the honest network\u2019s cumulative work, which becomes economically impractical as more blocks pile up.\n\nPoW trades energy expenditure for Sybil resistance and decentralized security.",
+      "plain_declined": false,
+      "rag": "I couldn't find this in your study material.",
+      "rag_declined": true
+    }
+  ]
+}

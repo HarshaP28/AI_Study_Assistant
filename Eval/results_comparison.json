@@ -1,0 +1,548 @@
+{
+  "without_expansion": {
+    "summary": {
+      "retrieval_hit_rate_%": 100,
+      "answer_rate_%": 96,
+      "avg_verifier_confidence": 95,
+      "high_confidence_share_%": 92,
+      "correct_refusal_rate_%": 100,
+      "questions_that_used_expansion": 0,
+      "minutes": 3.8
+    },
+    "rows": [
+      {
+        "type": "answerable",
+        "question": "What is a linked list?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 90,
+        "expanded": false,
+        "answer": "A linked list is a way to implement a list using pointers; it uses dynamic memory allocation, meaning it allocates memory for new list elements as needed [1][3]. It is made up of a series of objects called nodes [1][3].\n\nThink of it like a chain of train cars: each node is a separate object, not just a cell in an array, so it is good practice to make a separate list node class [1][3]. In a singly linked list, each node has a single pointer to the next node, so it is a one-way list [4]. A doubly linked list stores two pointers: one to the next node and one to the preceding node [2][5]."
+      },
+      {
+        "type": "answerable",
+        "question": "How does binary search work?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Binary search works by repeatedly splitting the candidate values in half\u2014the \u201cbinary\u201d name refers to that binary split [1]. It requires the array to be sorted, because the order tells the algorithm which direction to continue searching [1].\n\nThe algorithm tracks a low end, a high end, and a middle index (`mid`) in the range [1]. It compares the target key with the middle value; if the middle value is too high, it updates the high end of the range and continues [1]. For example, when searching for 27, the value 35 is too high, so the high end is adjusted [1]. Each recursive call cuts the array size roughly in half [5], giving binary search a \u0398(log n) running time, compared with \u0398(n) for sequential search [4]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is the time complexity of merge sort?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Merge sort has a worst-case time complexity of **O(n log n)** [2]. Its best case and worst case are the same, so it guarantees this bound [2]. This is a big improvement over O(n\u00b2): for example, at n = 100, n\u00b2 = 10,000, while n log\u2082 n is about 665 [2]. The merge step itself is O(n), and the overall recurrence reflects repeatedly splitting and merging the array [4]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is the difference between a stack and a queue?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 93,
+        "expanded": false,
+        "answer": "A **queue** processes items in the order they arrived: first-in, first-out (FIFO). It is like a line at a grocery checkout or movie theater\u2014the person at the front is served next [1][2]. For a queue, you **enqueue** at the tail/back and **dequeue** from the head/front [2][4].\n\nA **stack** processes the most recently received item first: last-in, first-out (LIFO) [1]. For a stack, you **push** an element onto the top and **pop** an element from the top [4].\n\nSo the core difference is ordering: a queue preserves arrival order, while a stack reverses it by handling the newest item first [1]. Both are described as abstract data types with operations including `isEmpty` [3][4]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a queue?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "A queue is a list-like structure with restricted access to its elements [1]. You insert elements only at the back\u2014called an **enqueue** operation\u2014and remove them only from the front\u2014called a **dequeue** operation [1]. It also has an **isEmpty** operation that returns true or false depending on whether any elements remain [5].\n\nA simple analogy is standing in line at a movie theater ticket counter or grocery store checkout: newcomers go to the back, and the person at the front is served next [1][2][3]. So a queue releases elements in the order they arrived, which is called **FIFO**, or \u201cFirst-In, First-Out\u201d [1][3]. In contrast, a stack processes the most recently received input first, giving it a **LIFO** (\u201cLast-In, First-Out\u201d) property [3]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is Big-O notation?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Big-O notation describes how an algorithm\u2019s resource cost grows as the input size \\(n\\) becomes very large\u2014its \u201casymptotic scaling behavior\u201d [1]. It is an **upper bound**: it says the greatest amount of a resource, usually time, that an algorithm needs for inputs of size \\(n\\) [2]. Formally, \\(f(n) = O(g(n))\\) if \\(f(n) \\le cg(n)\\) for some \\(c > 0\\) and all \\(n > n_0\\) [3][5]. It is more accurate to read \\(f(n)=O(g(n))\\) as \u201c\\(f(n)\\) is a member of the set \\(O(g(n))\\)\u201d [3]. For example, an \\(O(n)\\) algorithm may be described as an order of magnitude faster than an \\(O(n^2)\\) algorithm [1]."
+      },
+      {
+        "type": "answerable",
+        "question": "How does quicksort work?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 93,
+        "expanded": false,
+        "answer": "Quicksort first selects a value called the **pivot** [3]. It then rearranges the array so that all values **less than the pivot** go into the leftmost positions, and values **greater than or equal to the pivot** go into the rightmost positions; the pivot itself is placed in the middle at position *k* [3][4]. This step is called a **partition** [3][4]. The two partitions do **not** need to be sorted internally yet\u2014they only need to contain the correct values on the correct side of the pivot [3][4].\n\nAfter partitioning, Quicksort sorts the two resulting subarrays on either side of the pivot, of sizes *k* and *n \u2212 k \u2212 1*, by using Quicksort again [3][4]. In code, parameters *i* and *j* define the left and right indices of the subarray, and the initial call is `qsort(array, 0, n-1)` [2].\n\nAnalogy: pick a \u201cmiddle\u201d card, split the deck into lower and higher piles, then repeat the same process on each pile."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a binary tree?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 83,
+        "expanded": false,
+        "answer": "A **binary tree** is a finite set of elements called **nodes**; it is either empty or consists of a **root** node plus two binary trees called the **left** and **right subtrees**, which are disjoint from each other and from the root [3][4]. In parent/child terms, nodes are connected by edges, each node has at most one parent, exactly one node has no parent\u2014the **root**\u2014and each node has no more than two children [2].\n\nSimple analogy: think of a family tree where each person can have at most two children, and everyone except the top ancestor has exactly one parent."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a hash table?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "A hash table is a lookup table designed for extremely fast searching [1]. It associates a **key** with a **value**, and lets you efficiently find that value when you give it the key [1]. It is also called a hash map, associative array, or dictionary [1].\n\nA helpful way to think about it: it's like a generalization of an array where any data type can serve as the index, made possible by applying a hash function to the key [2]. The array holding the records is the hash table (HT), and each position is a \"slot\"; with M slots numbered 0 to M\u22121, the goal is that for a key K, i = h(K) is a slot where 0 \u2264 h(K) < M, and the record at HT[i] has key K [3].\n\nHash tables give very fast exact-match search and efficient insertion [5]. They are not good for range searches or visiting records in key order [3]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is recursion?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Recursion is a programming/computation technique where a procedure calls itself, either directly or indirectly; this self-call is called the **recursive call** [3]. A recursive procedure typically splits its work into two cases: a **base case**, which stops the recursion, and a **recursive case** (or general case), which calls the procedure again [3].\n\nRecursion is a powerful tool that often saves the programmer work by simplifying algorithm code [1]. It is especially useful when a problem can be broken into smaller, similar subproblems\u2014solve those, then combine their solutions [2]. For example, just as multiplication can be modeled as repeated addition, exponentiation can be modeled as repeated multiplication [3]. Recursion can also handle algorithms with multiple branching, such as the Towers of Hanoi, which naturally has multiple recursive calls [4]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a heap?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 94,
+        "expanded": false,
+        "answer": "A heap is a data structure defined by two properties. First, it is a **complete binary tree**, so heaps are nearly always implemented using an array representation for complete binary trees [1][3]. Second, its values are **partially ordered**: there is a relationship between each node\u2019s value and its children\u2019s values [1][3].\n\nThere are two variants [1][5]:\n- **Max-heap:** every node\u2019s value is greater than or equal to its children\u2019s values, so the root stores the maximum value [1][5].\n- **Min-heap:** every node\u2019s value is less than or equal to its children\u2019s values, so the root stores the minimum value [5].\n\nThere is no necessary relationship between a node and its sibling [5]. Also, \u201cheap\u201d can mean a memory pool, which is a different use of the term [2][4]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is dynamic programming?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 93,
+        "expanded": false,
+        "answer": "Dynamic programming is a technique for improving the runtime of certain optimization problems by breaking a problem into subproblems and using a record-keeping system to avoid redundant work [2]. In practice, it designs an algorithm that stores a table of results for subproblems [1][3]. Think of it like keeping a lookup table of answers so you don\u2019t recalculate the same thing repeatedly.\n\nIt is appropriate when subproblems are solved repeatedly and there is a suitable way to do the necessary bookkeeping [1]. The name is historical: it comes from dynamic control systems, where storing precomputed values in a table for later reuse was called \u201cprogramming\u201d [1][3]. Bellman developed the method in the 1940s and needed a catchy name [2]. It can reduce complexity from exponential to polynomial time [4]."
+      },
+      {
+        "type": "answerable",
+        "question": "Explain depth-first search",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 93,
+        "expanded": false,
+        "answer": "Depth-first search (DFS) is a way to systematically traverse a graph. When it visits a vertex, it recursively visits all of that vertex\u2019s unvisited neighbors [1]. In algorithm form: if a vertex is unmarked, mark it, then for each outgoing edge to another vertex, recursively call DFS on that vertex [2].\n\nDFS follows one branch through the graph as far as it can, then backs up and follows another branch [1]. It can be described as \u201cwhatever-first search with a stack,\u201d though it is normally implemented recursively rather than with an explicit stack [2]. The edges used to reach new, unvisited vertices form a depth-first search tree; edges leading to already visited vertices are left out [1]. DFS can be applied to directed or undirected graphs [1], and it can also record preorder and postorder visit times using PreVisit and PostVisit steps [2][4]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a graph in data structures?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "A graph is formally a pair of sets **(V, E)**: **V** is a non-empty finite set, and **E** is a set of pairs of elements of V, where the pairs can be ordered or unordered [1]. In short, \u201ca graph is a set of pairs of things\u201d [1].\n\nAt its simplest, a graph is just **nodes and edges**, where nodes represent things and edges represent relationships between them [3]. For example, this idea can model social networks or family trees [3].\n\nIn practice, graphs are usually stored using **adjacency lists** or **adjacency matrices** [1]. An adjacency matrix is like a table whose rows and columns are both labeled by nodes; the cell at row A, column B tells you about the edge from A to B [5]. Adjacency lists are described as the most common graph data structure [1]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is insertion sort?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Insertion Sort is a sorting algorithm that builds a sorted list one record at a time: it goes through the list and inserts each record into the correct position among the records already processed [2]. A simple analogy is sorting phone bills by date\u2014put the first two in order, then take each new bill and add it to the sorted pile [2]. Similarly, it treats the first item as already sorted, then places each next item into its proper place in the sorted section, moving other items over to make room [4]. In terms of memory, Insertion Sort uses O(n) space for the array itself and O(1) extra auxiliary memory for indexes and other variables [5]."
+      },
+      {
+        "type": "answerable",
+        "question": "Explain the TCP three-way handshake",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 90,
+        "expanded": false,
+        "answer": "The TCP three-way handshake is the process TCP uses to establish a connection [4]. It uses the sequence number, acknowledgment number, and SYN flag, and the two hosts negotiate the initial sequence numbers for both directions of the connection [4].\n\nThink of it like confirming a phone call: \u201cCan we talk?\u201d, \u201cYes\u2014can you hear me?\u201d, \u201cYes.\u201d The context describes connection-establishment segments such as CR and CA, and says the remote entity considers the connection established after receiving the segment that acknowledges its CA segment; the remote side\u2019s data numbering then starts at sequence number y [1].\n\nThe handshake also helps transport entities avoid duplicate transport connections, for example when an old CR segment or duplicate CA/CR segments arrive [1][5]. During the handshake, the MSS option can be used to announce the Maximum Segment Size supported by a host [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is TCP?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "TCP is a transport-layer protocol in the TCP/IP suite that provides a **reliable bytestream, connection-oriented service on top of IP** [1][3]. In simple terms, it is designed to deliver data reliably over an unreliable network service [1].\n\nTCP is used by many applications, including email, the web, file transfer, remote access, and some multimedia applications [1]. On the global Internet, most wide-area applications rely on TCP, and studies have reported that TCP carried more than 90% of data exchanged [1].\n\nTCP uses a segment format with a header that is normally twenty bytes, though some headers include options [1]. It is a window-based transport protocol providing a bi-directional byte stream service, and its header includes fields such as sequence number and acknowledgement number [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "What does the transport layer do?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 93,
+        "expanded": false,
+        "answer": "The transport layer sits between applications and the network layer, and it improves the network-layer service so applications can use it [3][4]. The network layer may corrupt, lose, reorder, limit the length of, or duplicate data, so the transport layer includes mechanisms to deal with these problems depending on the service it provides [3]. It lets several applications on a host exchange data with applications on remote hosts, which requires an addressing mechanism beyond the host\u2019s network address to identify the application [5]. It exchanges **segments**\u2014finite sequences of bytes carried inside packets\u2014and sends them to the network layer as requests [2]. Examples are TCP, a reliable connection-oriented bytestream service, and UDP, an unreliable connectionless service [2]. It also manages shared buffers and many connections, so transport protocols let the receiver advertise its current receiving-window size in acknowledgements so window sizes can be adjusted [1].\n\nAnalogy: the network layer delivers to the \u201cbuilding,\u201d while the transport layer helps sort data to the right \u201capartment\u201d (application) and manage reliability and flow."
+      },
+      {
+        "type": "answerable",
+        "question": "What is UDP?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 88,
+        "expanded": false,
+        "answer": "UDP (User Datagram Protocol) is a transport-layer protocol in the TCP/IP suite that provides an **unreliable, connectionless service** with a mechanism to detect corruption [1]. It runs on top of the unreliable network-layer connectionless service [2][4].\n\nKey traits from your material:\n- It does **not guarantee delivery** \u2014 losses and reordering can happen [2].\n- It **will not deliver a corrupted SDU** to the destination [2].\n- It cannot deliver SDUs larger than **65467 bytes** [2].\n- Its main advantage over the network-layer service is that it lets **several applications on a host** exchange data with applications on remote hosts [2].\n\nAnalogy: like sending a postcard \u2014 it may not arrive, and cards may arrive out of order, but a damaged one won\u2019t be handed over [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is DNS?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 90,
+        "expanded": false,
+        "answer": "DNS is a **distributed database that maps fully qualified domain names to IP addresses** [1]. Think of it like a shared, spread-out address book: no single server holds everything.\n\nIt uses the **client\u2013server model**: client hosts ask for a name-to-address mapping, and nameservers store part of the database and answer those queries [1]. The DNS protocol can run over both datagram and bytestream services; in practice, datagram service is used for short queries and responses and is the most frequent use, while bytestream service is used when longer responses are expected [4].\n\nDNS messages have **five sections**: Header, Question, and Answer are mandatory; Authority and Additional are optional [3]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is IPv6?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "IPv6 is version 6 of the Internet Protocol: a connectionless network-layer protocol intended to replace IPv4 [1][3]. Its addresses are 128 bits wide, versus IPv4\u2019s 32-bit addresses [1][3][4]. This gives IPv6 a very large address space\u2014about \\(3.4 \\times 10^{38}\\) addresses [4]. IPv6 supports unicast, multicast, and anycast addresses; a unicast address identifies one datalink-layer interface on a host [4]. A link-local IPv6 address can be formed by combining the `fe80::/64` prefix with the device\u2019s MAC address [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a router?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 83,
+        "expanded": false,
+        "answer": "A router is a network device that mostly **forwards data toward its final destination**, rather than using the data itself [1]. It has multiple links to neighboring routers or end hosts [1].\n\nWhen a router receives a packet that is not destined to itself, it looks up the packet\u2019s destination address in its **forwarding table**. That table maps destination addresses to the outgoing interface the packet should use to reach its destination [4]. The router consults this table for each packet it handles [2][4].\n\nAnalogy: a router is like a sorting center that reads the destination on each package and sends it onward along the right route."
+      },
+      {
+        "type": "answerable",
+        "question": "What is flow control?",
+        "retrieval_hit": true,
+        "answered": false,
+        "confidence": null,
+        "expanded": false,
+        "answer": "I couldn't find this in your study material.\n\nThe passages don't give a general definition of flow control. The only related mention is a specific mechanism: **credit-based flow-control**, proposed to avoid congestion in ATM networks [1]. In that scheme, hosts can only send packets once they have received credits from the routers, and the credits depend on how full the router's buffers are [1].\n\nA simple way to picture it: think of a router's buffer as a parking lot and credits as entry tickets \u2014 a host can only send a car in once the lot hands it a ticket, and tickets run out as the lot fills up [1].\n\nThe material also notes that congestion control was placed in the transport layer rather than the network layer, because that layer already provides reliable data transfer and avoiding congestion is part of reliable delivery [3]. But it does not explain flow control itself, so you may want to check your textbook or lecture notes for that definition."
+      },
+      {
+        "type": "answerable",
+        "question": "What is congestion control?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Congestion control is a scheme used by computer networks to deal with fluctuations in demand, which cause fluctuations in available bandwidth [3]. It can be modelled as an algorithm that adapts a host\u2019s transmission rate based on feedback received from the network [3].\n\nIn an internetwork, congestion control could be implemented in the network layer or transport layer; researchers who developed techniques for the congestion problem opted for the transport layer [1]. In a window-based transport protocol, AIMD controls congestion by adjusting source transmission rates: if the network is not congested, the rate increases; if congestion is detected, the rate is multiplicatively decreased [2].\n\nSo, simply put: congestion control adjusts how fast senders transmit data in response to network congestion feedback [2][3]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is routing?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 89,
+        "expanded": false,
+        "answer": "Routing is the job of the network layer's **control plane**: maintaining the routing tables used on all routers [2]. A routing table is a data structure that stores, for each destination address (or block of addresses) the router knows, the outgoing interface to use for packets headed there, plus extra details like the next router's address or an estimated path cost [1][2].\n\n**Analogy:** think of the routing table as a notebook of directions (\"to reach X, go out this door, via this neighbour\"). The actual packet forwarding, though, uses a separate, more compact structure \u2014 the forwarding table \u2014 not the routing table directly [1].\n\nRouters build these tables using routing protocols:\n- **Distance vector routing** is a simple distributed protocol that lets routers automatically discover reachable destinations and the shortest path to each, based on link metrics/costs [2][5]. Each router's table stores, per destination, the outgoing link, the total cost, and a timestamp [5].\n- **Intradomain protocols** (IGP) are used by all routers inside a domain to exchange routing information, aiming for shortest paths and quick recovery from link or router failures [4].\n- **Interdomain routing** follows each domain's routing policy \u2014 import filters, export filters, and a ranking algorithm \u2014 with BGP as the only such protocol [3]."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "Who won the 2018 FIFA World Cup?",
+        "refused": true,
+        "expanded": false,
+        "answer": "I couldn't find this in your study material."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "What is the capital of Australia?",
+        "refused": true,
+        "expanded": false,
+        "answer": "I couldn't find this in your study material."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "How do I bake a chocolate cake?",
+        "refused": true,
+        "expanded": false,
+        "answer": "I couldn't find this in your study material."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "What is photosynthesis?",
+        "refused": true,
+        "expanded": false,
+        "answer": "I couldn't find this in your study material."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "Who is the CEO of Tesla?",
+        "refused": true,
+        "expanded": false,
+        "answer": "I couldn't find this in your study material.\n\nThe provided passages cover topics like data structures, algorithm efficiency, stack implementations, and reference citations [1][2][3][4][5], but none of them mention Tesla or its CEO."
+      }
+    ]
+  },
+  "with_expansion": {
+    "summary": {
+      "retrieval_hit_rate_%": 100,
+      "answer_rate_%": 96,
+      "avg_verifier_confidence": 94,
+      "high_confidence_share_%": 88,
+      "correct_refusal_rate_%": 100,
+      "questions_that_used_expansion": 8,
+      "minutes": 6.7
+    },
+    "rows": [
+      {
+        "type": "answerable",
+        "question": "What is a linked list?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 93,
+        "expanded": false,
+        "answer": "A linked list is a list implementation that uses pointers and **dynamic memory allocation**\u2014it allocates memory for new list elements as they are needed [1][3].\n\nIt is made up of a series of objects called **nodes** [1][3]. A node is a distinct object, unlike a single cell in an array, so it is good practice to make a separate list-node class [1][3]. In the singly linked version, each node stores an **element value** and a **pointer to the next node** [4]. Because each node has only that one pointer to the next node, it is called a **singly linked list**, or one-way list [4].\n\nAnalogy: think of a chain of train cars\u2014each car holds something and is connected to the next car. A **doubly linked** list goes further: each node stores two pointers, one to the next node and one to the preceding node [2][5]."
+      },
+      {
+        "type": "answerable",
+        "question": "How does binary search work?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 94,
+        "expanded": false,
+        "answer": "Binary search works by repeatedly checking the middle of a **sorted** range and using each comparison to eliminate half of the remaining candidates [1]. The \u201cbinary\u201d name refers to the binary split of the candidate values [1]. A precondition is that the array is sorted, because the order tells the algorithm which direction to continue searching [1].\n\nThe algorithm tracks three index variables: the low end, the high end, and a \u201cmid\u201d or middle variable that is currently considered for the key [1]. If the middle value is too high, for example, it updates the high end of the range [1].\n\nEach recursive call cuts the array size approximately in half, which is used to model the worst-case running time [5]. As n grows, binary search\u2019s \u0398(log n) running time becomes much smaller than sequential search\u2019s \u0398(n) running time [4].\n\nAnalogy: like checking the middle word in a sorted list, then choosing only the left or right half to continue."
+      },
+      {
+        "type": "answerable",
+        "question": "What is the time complexity of merge sort?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Merge sort\u2019s time complexity is **O(n log n)** [2]. The text says this is its \u201cproper worst-case runtime complexity,\u201d and that its best case and worst case are equivalent, much like Selection Sort [2].  \n\nA helpful way to picture it: the algorithm keeps splitting the data and then merging it back together; the merging step is O(n) [4], and the overall cost is O(n log n) [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is the difference between a stack and a queue?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "A **queue** processes items in the order they arrived: first-in, first-out (FIFO) [1][2]. You insert at the back/tail with **enqueue** and remove from the front/head with **dequeue** [2][4]. A real-life analogy is standing in line at a grocery checkout or movie ticket counter: the person at the front is served next [1][2].\n\nA **stack** processes the most recently received item first: last-in, first-out (LIFO) [1]. You add with **push** and remove with **pop**, both at the top of the stack [4]. Stacks are useful when you care more about the most recent context than the original arrival order, such as nested function calls [3][5].\n\nSo the key difference is **which item comes out next**: the oldest one in a queue, or the newest one in a stack [1]. Both are list-like structures with restricted access, and both can be described as abstract data types [2][3]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a queue?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "A **queue** is a list-like structure with restricted access: you can only insert elements at the back and remove them from the front [1]. The insert operation is called **enqueue**, and it places an element at the tail of the queue; the remove operation is called **dequeue**, and it removes the next element from the head [5].\n\nQueues are **FIFO** \u2014 \u201cFirst-In, First-Out\u201d \u2014 meaning elements are released in the order they arrived [1][2]. A simple analogy is standing in line at a movie theater ticket counter: newcomers go to the back, and the person at the front is served next [1][2]. Similarly, at a grocery store checkout, whoever arrived first is served first [3]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is Big-O notation?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 85,
+        "expanded": false,
+        "answer": "**Big-O notation describes how an algorithm's cost grows as the input size gets very large.**\n\nIt captures the \"asymptotic\" scaling behavior \u2014 meaning the resource cost as *n* goes to infinity \u2014 and is used as a measure of an algorithm's complexity. \"Time complexity\" specifically refers to an algorithm's Big-O worst-case scaling behavior, and the same ideas can apply to space usage [1].\n\nA simple way to think about it: Big-O gives an *upper bound*. It says a function will never grow faster than some other function *g(n)* [4]. So if one algorithm is O(n) and another is O(n\u00b2), the first is an order of magnitude faster [1].\n\nFormally, **f(n) = O(g(n)) if f(n) \u2264 c\u00b7g(n) for some c > 0 and all n > n\u2080** [3][5]. In plain terms, O(g(n)) is really a *set* of functions that are \"less than\" some constant times g(n) \u2014 so it's more accurate to read f(n) = O(g(n)) as \"f(n) is a member of O(g(n))\" [3]. The key detail is that the inequality only has to hold once *n* is really big (beyond n\u2080), not for small values [3]. Also, it's not a strict equality: O(n) is in O(n\u00b2), but O(n\u00b2) is not in O(n) [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "How does quicksort work?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 94,
+        "expanded": false,
+        "answer": "Quicksort first selects a value called the **pivot** [3]. It then rearranges the array so that the **k values less than the pivot** go into the leftmost k positions, and values **greater than or equal to the pivot** go into the rightmost positions; this step is called a **partition** [3][4]. The values inside each partition are not necessarily sorted\u2014they just need to be on the correct side [3][4]. The pivot itself is placed in position k [3][4].\n\nThen Quicksort sorts the two subarrays on either side of the pivot, one of size k and the other of size n \u2212 k \u2212 1 [3][4]. Because Quicksort is such a good algorithm, it is appropriate to use Quicksort again on those subarrays [2][4].\n\nA simple analogy: choose one item as a divider, split everything into \u201csmaller\u201d and \u201clarger\u201d piles, then repeat on each pile. Quicksort is fast in the average case and space efficient, but it can have very poor worst-case performance [1]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a binary tree?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 81,
+        "expanded": false,
+        "answer": "A binary tree is a structure made of a finite set of elements called **nodes**. That set is either empty, or it consists of one node called the **root** together with two smaller binary trees \u2014 the **left subtree** and **right subtree** \u2014 which share no nodes with each other or with the root [3][4].\n\nIn simpler terms: think of it as a family tree where everyone has at most two children. The top node is the root, and the nodes directly below it are its children [2][3]. An **edge** connects a parent to each child, and every node has at most one parent \u2014 only the root has none [2].\n\nThe \"binary\" part means each node has no more than two children [2]. Because the subtrees are disjoint (they have no nodes in common), the structure branches cleanly downward without loops [3].\n\nBinary trees matter because they allow efficient access and updating of large data collections, and they power things like binary search trees for dictionaries, heaps for priority queues, and Huffman trees for text compression [1][4]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a hash table?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "A hash table is a lookup table designed for very fast search operations [1]. It associates a key with a value and lets you efficiently find the value when you give it the key [1]. It can be used to implement structures like associative arrays or dictionaries [1].\n\nA helpful way to think of it: a hash table is like an array, but generalized so that any data type can be used as an index, made possible by applying a hash function to the key [2]. The array that holds the records is called the hash table (HT), and each position is a slot; if there are M slots, they are numbered 0 to M\u22121, and a hash function h maps a key K to a slot h(K) in that range [3].\n\nIn short, a hash table stores key\u2013value records in slots and uses hashing to locate them quickly [1][3]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is recursion?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 88,
+        "expanded": false,
+        "answer": "Recursion is when a procedure calls itself, either directly or indirectly \u2014 that self-call is called the **recursive call** [3]. A recursive procedure usually splits its work into two cases: a **base case**, which handles a simple input and stops the recursion, and a **recursive case**, which calls the procedure again on a smaller or similar subproblem [3].\n\nA useful way to think about it: you solve a problem by breaking it into smaller versions of the same problem, solving those, then combining the results [2]. Recursion often simplifies algorithm code [1], and it is especially natural for structures made of self-similar parts, like trees [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a heap?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 88,
+        "expanded": false,
+        "answer": "A heap is a data structure with two key properties:\n\n1. **It is a complete binary tree**, so heaps are nearly always implemented using an array representation for complete binary trees [1][3].\n2. **Its values are partially ordered**: there is a relationship between each node\u2019s value and its children\u2019s values [1][3].\n\nThere are two variants [1][5]:\n- **Max-heap:** every node\u2019s value is greater than or equal to its children\u2019s values, so the root stores the maximum value in the tree [1][5].\n- **Min-heap:** every node\u2019s value is less than or equal to its children\u2019s values, so the root stores the minimum value in the tree [5].\n\nThink of it like a family tree where every parent \u201coutranks\u201d their children\u2014but siblings do **not** have a required order relative to each other [5]. Also, the word \u201cheap\u201d is sometimes used differently to mean a memory pool [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is dynamic programming?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Dynamic programming is an algorithm-design approach that stores a table of results for subproblems [1][3]. It is a technique for improving the runtime of certain optimization problems by breaking a problem into subproblems and using record-keeping to avoid redundant work [2]. It is appropriate when subproblems are solved repeatedly and when there is a suitable way to do the necessary bookkeeping [1]. It is described as a powerful alternative to divide and conquer, where subproblems are solved independently and then recombined [1][3]. The name is historical: it comes from dynamic control systems, where storing precomputed values in a table for later reuse was called \u201cprogramming\u201d [1][3]; Richard Bellman developed the method in the 1940s and needed a catchy name [2]. A simple analogy is keeping a lookup table of answers so repeated subquestions are not recalculated\u2014similar to storing precomputed values for reuse [1]."
+      },
+      {
+        "type": "answerable",
+        "question": "Explain depth-first search",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 95,
+        "expanded": false,
+        "answer": "Depth-first search (DFS) is an organized way to traverse a graph. When DFS visits a vertex **V**, it recursively visits all of V\u2019s unvisited neighbors [1]. Equivalently, it adds outgoing edges to a stack, and the next vertex visited is found by popping the stack [1].\n\nThis means DFS follows one branch as far as possible, then backs up and follows another branch [1]. The edges used to reach new, unvisited vertices form a **depth-first search tree**; edges to already visited vertices are left out [1]. DFS works on both directed and undirected graphs [1].\n\nIn practice, DFS is usually implemented recursively: if a vertex is unmarked, mark it, then recursively visit each neighbor [2]. Checking whether a node is marked before recursing ensures DFS is called only once per vertex [2]. DFS can also use `PreVisit` and `PostVisit` subroutines to compute extra information [2][4].\n\nAnalogy: DFS is like walking through a maze\u2014go down one path until you can\u2019t continue, then back up and try another path [1]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a graph in data structures?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "A graph is formally a pair of sets **(V, E)**: **V** is a non-empty finite set of vertices, and **E** is a set of pairs of vertices\u2014either ordered or unordered [1]. In simple terms, a graph is just \u201ca set of pairs of things\u201d [1].\n\nMore intuitively, graphs are made of **nodes** (vertices) representing things and **edges** representing relationships between those things [3]. For example, cities could be nodes and roads between them could be edges [3].\n\nIn data structures, graphs are usually stored using **adjacency lists** or **adjacency matrices** [1]. An adjacency matrix is like a table where rows and columns correspond to nodes, and a cell tells you about the edge between two nodes [5]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is insertion sort?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Insertion Sort is a sorting method inspired by organizing things like a stack of phone bills by date: you take each new item and insert it into the correct position among the items you\u2019ve already sorted [2]. Formally, it \u201citerates through a list of records,\u201d and each record \u201cis inserted in turn at the correct position within a sorted list composed of those records already processed\u201d [2].\n\nA book-shelf example explains it: the algorithm treats the first book as sorted, puts a separator between sorted and unsorted books, then takes the next unsorted book and places it into its proper position in the sorted section [4]. If there is no room, it makes room by moving other books over [4]."
+      },
+      {
+        "type": "answerable",
+        "question": "Explain the TCP three-way handshake",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "The TCP three-way handshake is the procedure TCP uses to establish a connection before data transfer [4]. It uses the sequence number, acknowledgment number, and SYN flag, and the two hosts negotiate the initial sequence numbers to be used in both directions [4]. The remote entity considers the connection established after receiving the segment that acknowledges its CA segment; its data segments then start at sequence number y [1]. The handshake also helps avoid duplicate or spurious connections: if an old CR segment arrives, the remote may reply with a CA, but the initiator can send REJECT if it has no matching connection attempt, and the remote cancels the attempt [1]. During the handshake, TCP can also use the MSS option to announce the Maximum Segment Size supported by a host [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is TCP?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 92,
+        "expanded": false,
+        "answer": "TCP is a **reliable, connection-oriented bytestream transport service** that runs on top of IP\u2019s unreliable, connectionless network service [1][3]. In simple terms, it gives applications a dependable stream of data rather than raw, unreliable packets.\n\nTCP is used by many common applications, including email (SMTP, POP, IMAP), the web (HTTP), file transfer protocols such as ftp and peer-to-peer sharing, remote access tools like telnet, ssh, X11, and VNC, and some non-interactive multimedia applications [1]. Most wide-area Internet applications rely on TCP, and studies have reported that TCP carried more than 90% of data exchanged on the global Internet [1].\n\nTCP uses a segment format with a header, default length twenty bytes, and optionally a payload; headers may also contain options [1]. It is a window-based transport protocol providing a bi-directional byte stream service, and its header includes fields such as a 32-bit sequence number and cumulative positive acknowledgements [2]."
+      },
+      {
+        "type": "answerable",
+        "question": "What does the transport layer do?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 94,
+        "expanded": false,
+        "answer": "The transport layer improves the network layer\u2019s service so applications can use it [3][4]. It interacts with both the application layer above and the network layer below [3]. The network layer can corrupt, lose, reorder, duplicate, or limit data length; the transport layer includes mechanisms to deal with these issues [3].\n\nTransport entities exchange **segments**, which are finite sequences of bytes carried inside packets, and they issue segments to the network layer [2]. The transport layer also lets several applications on one host exchange data with applications on remote hosts, using extra addressing beyond the host\u2019s network address to identify the right application [5].\n\nExamples: TCP provides reliable, connection-oriented bytestream service, while UDP provides unreliable, connection-less service [2]. Transport protocols also let the receiver advertise its current receiving-window size in acknowledgements, so window sizes can be adjusted [1].\n\nAnalogy: the network layer delivers to a building; the transport layer acts like a mailroom that routes data to the correct application and may add reliability options [3][5]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is UDP?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 92,
+        "expanded": false,
+        "answer": "UDP (User Datagram Protocol) is a transport-layer protocol in the TCP/IP suite that provides an **unreliable, connectionless service** and includes a mechanism to detect corruption [1]. It runs on top of the unreliable network-layer connectionless service [2][4].\n\nIts main characteristics are: it cannot deliver data units larger than **65467 bytes**; it does **not guarantee delivery** (losses and reordering can occur); and it will **not deliver a corrupted data unit** to the destination [2]. Compared with the connectionless network-layer service, its main advantage is that it lets several applications on one host exchange data with applications on remote hosts [2].\n\nA simple analogy: UDP is like sending postcards without delivery confirmation\u2014some may be lost or arrive out of order, but a damaged one is not handed over [2].\n\nUDP is used by applications such as DNS-style short request/response exchanges, RPC/NFS, interactive games, and multimedia applications [3]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is DNS?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "DNS is a **distributed database that maps fully qualified domain names to IP addresses** [1]. It uses a **client-server model**: client hosts ask for the mapping of a name, and each nameserver stores part of the database and answers those queries [1]. This works with the hierarchical domain naming scheme, such as `www.whitehouse.gov` [1].\n\nThe DNS protocol can run over datagram and byte-stream services; short queries/responses typically use the datagram service, while longer responses use the byte-stream service [4]. A DNS message has five sections: Header, Question, and Answer are mandatory, while Authority and Additional are optional [3].\n\nIn short, you can think of DNS as the Internet\u2019s distributed name-to-address lookup system [1]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is IPv6?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "IPv6 is version 6 of the Internet Protocol, a connectionless network-layer protocol intended to replace IPv4 [1][3]. Its addresses are 128 bits long [1][4], which provides an enormous address space compared with IPv4 [4]. IPv6 supports unicast, multicast, and anycast addresses; a unicast address identifies one datalink-layer interface, so a host with multiple interfaces needs multiple IPv6 addresses [4][5]. A link-local IPv6 address is formed by combining the `fe80::/64` prefix with the device\u2019s MAC address [2]. IPv6 addresses are written as eight hexadecimal 16-bit groups separated by colons, and `::` can compactly represent one or more groups of zero bits [5]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is a router?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 73,
+        "expanded": true,
+        "answer": "**Short answer:** The passages don't give a one-line definition, but they describe a router as a device that forwards packets toward their destination using a forwarding table.\n\n**What the material says routers do:**\n\n- A router receives a packet that is *not* destined to itself, then looks up that packet's destination address in its forwarding table [3]. This is called hop-by-hop forwarding [3].\n- The forwarding table is a data structure that maps each destination address (or set of addresses) to the outgoing interface a packet must be sent over to reach its final destination [3]. The router consults this table for every packet it handles [2][3].\n- So a router acts as an intermediate step on a path. In the example, a packet travels from host A to router R1, which forwards it to R2, which forwards it to R5, which delivers it to host J \u2014 path A \u2192 R1 \u2192 R2 \u2192 R5 \u2192 J [2].\n- Routers are connected mainly by point-to-point links in the Internet, and when a router is attached to a LAN, its datalink interface has its own MAC address [1].\n\n**Analogy:** Think of a router like a sorting office on a delivery route \u2014 it doesn't keep the parcel, it just reads the address label and puts it on the correct outgoing truck [3].\n\nThe passages explain a router's *function* rather than defining the term directly, so if your course expects a formal definition, check your lecture notes."
+      },
+      {
+        "type": "answerable",
+        "question": "What is flow control?",
+        "retrieval_hit": true,
+        "answered": false,
+        "confidence": null,
+        "expanded": true,
+        "answer": "I couldn't find this in your study material.\n\nThe passages do not define flow control; they focus on congestion control. The only related mention is **credit-based flow-control** in ATM networks, described as a mechanism to avoid congestion: hosts can only send packets once they have received credits from the routers, and those credits depend on how full the routers' buffers are [3]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is congestion control?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 100,
+        "expanded": false,
+        "answer": "Congestion control is a scheme computer networks use to deal with fluctuations in demand that cause fluctuations in available bandwidth [3]. It can be modelled as an algorithm that adapts a host\u2019s transmission rate based on feedback from the network [3]. Some schemes rely on close cooperation between end hosts and routers, while others are mainly implemented on end hosts with limited router support [3].\n\nFor example, in a window-based transport protocol, AIMD congestion control increases the transmission rate when the network is not congested and multiplicatively decreases it when congestion is detected [2]. Think of it like a thermostat for sending speed: if the network is \u201cfree,\u201d send faster; if it is \u201cbusy,\u201d slow down [2].\n\nCongestion control could be implemented in the network layer or transport layer, but researchers opted for the transport layer [1]."
+      },
+      {
+        "type": "answerable",
+        "question": "What is routing?",
+        "retrieval_hit": true,
+        "answered": true,
+        "confidence": 83,
+        "expanded": true,
+        "answer": "Routing is described in your material as the process by which routers exchange and maintain information about reachable destinations and paths.\n\n- Routing protocols let domains exchange routing information, and intradomain routing protocols let routers inside a domain exchange information about destinations reachable inside that domain [2].\n- This information is kept in a **routing table**, which associates a destination with an outgoing interface or next-hop router plus attributes; routing protocols update this table [3].\n- Packet forwarding is different: it relies on a more compact **forwarding table**, not directly on the routing table [3]. Routers use the forwarding table to look up a packet\u2019s destination and choose the outgoing interface [1].\n\nA simple analogy: routing is like building and updating the map/directions; forwarding is like following those directions for each packet."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "Who won the 2018 FIFA World Cup?",
+        "refused": true,
+        "expanded": true,
+        "answer": "I couldn't find this in your study material."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "What is the capital of Australia?",
+        "refused": true,
+        "expanded": true,
+        "answer": "I couldn't find this in your study material."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "How do I bake a chocolate cake?",
+        "refused": true,
+        "expanded": true,
+        "answer": "I couldn't find this in your study material."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "What is photosynthesis?",
+        "refused": true,
+        "expanded": true,
+        "answer": "I couldn't find this in your study material."
+      },
+      {
+        "type": "out_of_scope",
+        "question": "Who is the CEO of Tesla?",
+        "refused": true,
+        "expanded": true,
+        "answer": "I couldn't find this in your study material."
+      }
+    ]
+  }
+}

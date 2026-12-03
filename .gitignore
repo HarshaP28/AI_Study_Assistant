@@ -1,0 +1,40 @@
+# Environment & Secrets
+.env
+*.env
+Backend/.env
+!.env.example
+!Backend/.env.example
+
+# Python Virtual Environments & Bytecode
+venv/
+.venv/
+Backend/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Node / Frontend Build Artifacts
+node_modules/
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.vite/
+npm-debug.log*
+
+# Databases, Vector Indexes & Local Uploads
+*.db
+*.db-shm
+*.db-wal
+Backend/studymind.db*
+chroma_db/
+Backend/chroma_db/
+Data/**/*.pdf
+Backend/uploads/
+
+# Evaluation / Scratch Outputs
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

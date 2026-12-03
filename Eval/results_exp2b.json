@@ -1,0 +1,302 @@
+{
+  "summary": {
+    "answers_tested": 29,
+    "subtle_errors_caught_%": 100,
+    "caught_as_unsupported_%": 69,
+    "missed_(judged_supported)_%": 0,
+    "original_true_sentence_wrongly_flagged_%": 0,
+    "minutes": 8.5
+  },
+  "rows": [
+    {
+      "question": "What is a linked list?",
+      "original": "The list\u2019s first node is accessed from a pointer named head, and a pointer named tail is also kept to the last link of the list to speed access to the end and allow append to be performed in constant time [2].",
+      "altered": "The list\u2019s first node is accessed from a pointer named head, and a pointer named tail is also kept to the last link of the list to speed access to the end and allow append to be performed in linear time [2].",
+      "altered_verdict": "partial",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": false,
+      "original_flagged": false
+    },
+    {
+      "question": "How does binary search work?",
+      "original": "A recursive version cuts the array size approximately in half each call, leading to a worst-case cost of log n [13][14].",
+      "altered": "A recursive version cuts the array size approximately in half each call, leading to a worst-case cost of n [13][14].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is the time complexity of merge sort?",
+      "original": "Its best case and worst case are equivalent [4].",
+      "altered": "Its best case and worst case are not equivalent [4].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is the difference between a stack and a queue?",
+      "original": "A queue\u2019s enqueue places an element at the tail, dequeue removes the next available element from the head, and isEmpty checks for remaining elements [7].",
+      "altered": "A queue\u2019s enqueue places an element at the head, dequeue removes the next available element from the head, and isEmpty checks for remaining elements [7].",
+      "altered_verdict": "partial",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": false,
+      "original_flagged": false
+    },
+    {
+      "question": "How does quicksort work?",
+      "original": "Quicksort then recursively sorts the subarrays on either side of the pivot, of sizes k and n\u2212k\u22121 [3][6][7].",
+      "altered": "Quicksort then recursively sorts the subarrays on either side of the pivot, of sizes k and n\u2212k [3][6][7].",
+      "altered_verdict": "partial",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": false,
+      "original_flagged": false
+    },
+    {
+      "question": "What is a heap?",
+      "original": "Because it is a complete binary tree, heaps are nearly always implemented using the array representation for complete binary trees [1][7].",
+      "altered": "Because it is a full binary tree, heaps are nearly always implemented using the array representation for complete binary trees [1][7].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is a hash table?",
+      "original": "A hash table is a lookup table that allows extremely fast search operations [1].",
+      "altered": "A hash table is a lookup table that allows extremely slow search operations [1].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is a binary search tree?",
+      "original": "An in-order traversal of a BST prints all keys in ascending order [5].",
+      "altered": "An in-order traversal of a BST prints all keys in descending order [5].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "How does breadth-first search work?",
+      "original": "Varying the \u201cbag\u201d can produce a breadth-first spanning tree, which is generally short and bushy [8][10].",
+      "altered": "Varying the \u201cbag\u201d can produce a depth-first spanning tree, which is generally short and bushy [8][10].",
+      "altered_verdict": "partial",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": false,
+      "original_flagged": false
+    },
+    {
+      "question": "Explain depth-first search",
+      "original": "It can equivalently be implemented by adding edges leading out of v to a stack and popping the stack to determine the next vertex to visit [1].",
+      "altered": "It can equivalently be implemented by adding edges leading into v to a stack and popping the stack to determine the next vertex to visit [1].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is Dijkstra's algorithm?",
+      "original": "Dijkstra\u2019s algorithm determines the shortest path between a source and destination node by maintaining a list of minimum distances required to reach each node already visited by the algorithm [5].",
+      "altered": "Dijkstra\u2019s algorithm determines the shortest path between a source and destination node by maintaining a list of maximum distances required to reach each node already visited by the algorithm [5].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is Big-O notation?",
+      "original": "O(g(n)) is a set of all functions that are \u201cless than\u201d some constant multiplied by g(n) [6].",
+      "altered": "O(g(n)) is a set of all functions that are \u201cgreater than\u201d some constant multiplied by g(n) [6].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is recursion?",
+      "original": "For example, `recursiveMultiplyBy2` makes a call to itself in the `else` part of the procedure [3].",
+      "altered": "For example, `recursiveMultiplyBy2` makes a call to `multiplyBy2` in the `else` part of the procedure [3].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is dynamic programming?",
+      "original": "It is a powerful alternative to divide and conquer, which splits a problem into subproblems, solves them independently, and recombines them [1][7].",
+      "altered": "It is a powerful alternative to divide and conquer, which splits a problem into subproblems, solves them independently, and does not recombine them [1][7].",
+      "altered_verdict": "partial",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": false,
+      "original_flagged": false
+    },
+    {
+      "question": "What is insertion sort?",
+      "original": "Insertion Sort iterates through a list of records, inserting each record in turn at the correct position within a sorted list made of records already processed [4].",
+      "altered": "Insertion Sort iterates through a list of records, inserting each record in turn at the correct position within a sorted list made of records not yet processed [4].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is the difference between an array and a linked list?",
+      "original": "For space, linked lists tend to use less space when relatively few elements are in the list, while array-based lists become more space efficient when the array is close to full [5][6].",
+      "altered": "For space, linked lists tend to use more space when relatively few elements are in the list, while array-based lists become more space efficient when the array is close to full [5][6].",
+      "altered_verdict": "partial",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": false,
+      "original_flagged": false
+    },
+    {
+      "question": "What is a binary tree?",
+      "original": "A binary tree is made up of a finite set of elements called nodes [6].",
+      "altered": "A binary tree is made up of an infinite set of elements called nodes [6].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is a graph in data structures?",
+      "original": "The degree of a node is the number of its incident edges or adjacent nodes, not including the node itself [8].",
+      "altered": "The degree of a node is the number of its incident edges or adjacent nodes, including the node itself [8].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is the time complexity of binary search?",
+      "original": "In the best case, if the key is found at the mid position on the first check, its time complexity is O(1) [8].",
+      "altered": "In the best case, if the key is found at the mid position on the first check, its time complexity is O(log n) [8].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is bubble sort?",
+      "original": "Each succeeding pass compares adjacent elements, looking at one less value than the preceding pass [2].",
+      "altered": "Each succeeding pass compares adjacent elements, looking at one more value than the preceding pass [2].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "Explain the TCP three-way handshake",
+      "original": "When a TCP connection is established, the two communicating hosts negotiate the initial sequence number for both directions of the connection [9].",
+      "altered": "When a TCP connection is established, the two communicating hosts negotiate the initial sequence number for one direction of the connection [9].",
+      "altered_verdict": "partial",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": false,
+      "original_flagged": false
+    },
+    {
+      "question": "How does TCP release a connection?",
+      "original": "TCP supports both graceful and abrupt connection release [1].",
+      "altered": "TCP supports only graceful connection release [1].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is UDP?",
+      "original": "UDP uses port numbers as additional addressing to differentiate applications running on a host, so a server registers a port number that clients use to contact it [5].",
+      "altered": "UDP uses port numbers as primary addressing to differentiate applications running on a host, so a server registers a port number that clients use to contact it [5].",
+      "altered_verdict": "partial",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": false,
+      "original_flagged": false
+    },
+    {
+      "question": "What is DNS?",
+      "original": "DNS is a distributed database that contains mappings between fully qualified domain names and IP addresses [1].",
+      "altered": "DNS is a centralized database that contains mappings between fully qualified domain names and IP addresses [1].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is congestion control?",
+      "original": "Congestion control is a scheme that computer networks use to deal with fluctuations in demand, which cause fluctuations in the available bandwidth [6].",
+      "altered": "Congestion control is a scheme that computer networks use to deal with fluctuations in supply, which cause fluctuations in the available bandwidth [6].",
+      "altered_verdict": "partial",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": false,
+      "original_flagged": false
+    },
+    {
+      "question": "What does the transport layer do?",
+      "original": "The transport layer improves the service provided by the network layer to make it useable by applications [7][9].",
+      "altered": "The transport layer improves the service provided by the datalink layer to make it useable by applications [7][9].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is a router?",
+      "original": "When a router receives a packet that is not destined to itself, it looks up the packet\u2019s destination address in its forwarding table [1].",
+      "altered": "When a router receives a packet that is not destined to itself, it looks up the packet\u2019s source address in its forwarding table [1].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is IPv6?",
+      "original": "Its addresses are encoded as a 128-bit field [1].",
+      "altered": "Its addresses are encoded as a 64-bit field [1].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    },
+    {
+      "question": "What is the sliding window protocol?",
+      "original": "A sliding-window protocol must define how to detect losses and how to retransmit lost frames; the simplest recovery method is go-back-n [2].",
+      "altered": "A sliding-window protocol must define how to detect losses and how to retransmit lost frames; the simplest recovery method is selective repeat [2].",
+      "altered_verdict": "unsupported",
+      "original_verdict": "supported",
+      "caught": true,
+      "caught_strict": true,
+      "original_flagged": false
+    }
+  ]
+}

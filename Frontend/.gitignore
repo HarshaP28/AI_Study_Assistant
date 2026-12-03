@@ -1,0 +1,24 @@
+# Secrets: never upload your API key
+.env
+Backend/.env
+
+# Python
+venv/
+Backend/venv/
+__pycache__/
+*.pyc
+
+# Generated vector database (rebuild with: python embed_store.py)
+chroma_db/
+
+# Textbook PDFs are copyrighted: keep them out of a public repo
+Data/**/*.pdf
+
+# Node
+Frontend/node_modules/
+Frontend/dist/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
